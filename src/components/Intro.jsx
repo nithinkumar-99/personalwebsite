@@ -1,7 +1,7 @@
 import React from "react";
 import "../styles/Intro.css";
 import { TypeAnimation } from "react-type-animation";
-import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import FadeInSection from "./FadeInSection";
 import AsciiPortrait from "./AsciiPortrait";
 import { links } from "../data/site";
@@ -33,8 +33,13 @@ const Intro = () => {
             recently I built an AI trip planner for United Airlines with a team
             of classmates.
           </div>
-          <a href={links.email} className="intro-contact">
-            <EmailRoundedIcon />
+          <a
+            href={links.linkedin}
+            className="intro-contact"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <LinkedInIcon />
             {" Say hi!"}
           </a>
         </FadeInSection>
