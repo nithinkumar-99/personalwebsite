@@ -4,8 +4,7 @@ import FadeInSection from "./FadeInSection";
 import { Link } from "react-router-dom";
 import { art, artIntro } from "../data/site";
 
-// A preview of the art collection. Nothing renders until there is art
-// listed in data/site.js.
+// Nothing renders until there is art listed in data/site.js.
 const Art = () => {
   if (!art.length) return null;
   const topArt = art.slice(0, 6);
@@ -13,9 +12,7 @@ const Art = () => {
   return (
     <div id="art">
       <div className="section-header">
-        <span className="section-title">
-          <span className="section-slash">/</span>art
-        </span>
+        <span className="section-title">/ art</span>
         <Link to="/art" className="explore-link">
           Explore collection
         </Link>
@@ -28,15 +25,10 @@ const Art = () => {
       <div className="art-container">
         <div className="art-grid">
           {topArt.map((piece, i) => (
-            <FadeInSection key={piece.src} delay={(i + 1) * 100 + "ms"}>
-              <Link to="/art" className="art-card">
-                <img
-                  src={piece.src}
-                  alt={piece.title}
-                  className="art-image"
-                  loading="lazy"
-                />
-              </Link>
+            <FadeInSection key={i} delay={(i + 1) * 100 + "ms"}>
+              <div className="art-card">
+                <img src={piece.src} alt={piece.title} className="art-image" />
+              </div>
             </FadeInSection>
           ))}
         </div>

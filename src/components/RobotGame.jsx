@@ -20,10 +20,10 @@ const SPAWN_INTERVAL = 22;
 const CELL_COUNT     = 5;
 
 // Colours follow the site palette in styles/Global.css.
-const INK    = "#e6eaf0";
-const SHADE  = "#8a92a2";
-const DARK   = "#0b0d12";
-const ACCENT = "98, 208, 255";
+const INK    = "#ccd6f6";
+const SHADE  = "#8892b0";
+const DARK   = "#0a192f";
+const ACCENT = "100, 255, 218";
 
 function drawBlob(ctx, x, y, frame, onGround, isIdle) {
   const B  = INK;
@@ -84,16 +84,16 @@ function drawBlock(ctx, bx, by, bw, alpha = 1) {
   if (alpha <= 0) return;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
   ctx.fillRect(bx + 2, by + BLOCK_H, bw - 2, 3);
-  ctx.fillStyle = "#1f2531";
+  ctx.fillStyle = "#112240";
   ctx.fillRect(bx, by, bw, BLOCK_H);
-  ctx.fillStyle = `rgba(${ACCENT}, 0.7)`;
+  ctx.fillStyle = `rgba(${ACCENT}, 0.6)`;
   ctx.fillRect(bx, by, bw, 2);
-  ctx.fillStyle = `rgba(${ACCENT}, 0.14)`;
+  ctx.fillStyle = `rgba(${ACCENT}, 0.09)`;
   for (let px = bx + 6; px < bx + bw - 3; px += 10)
     ctx.fillRect(px, by + 3, 2, 2);
-  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.fillStyle = "rgba(0,0,0,0.22)";
   ctx.fillRect(bx, by + BLOCK_H - 1, bw, 1);
   ctx.restore();
 }
@@ -216,9 +216,9 @@ function generateCellLayout(nb, vw, pageHeight, avoidZones = []) {
 }
 
 const PLATFORM_SELECTORS = [
-  ".section-title", ".intro-title", ".intro-desc", ".intro-eyebrow",
+  ".section-title", ".intro-title", ".intro-desc",
   ".intro-contact", ".joblist-job-title", ".joblist-job-company",
-  ".card-title", ".signoff-row", ".ending-credits",
+  ".card-title", ".ending-credits",
   "h3", "p", "li",
 ];
 

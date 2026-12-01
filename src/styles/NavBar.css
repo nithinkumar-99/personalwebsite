@@ -1,68 +1,45 @@
 .navbar {
-  background-color: rgba(11, 13, 18, 0.72) !important;
-  color: var(--lightest-slate) !important;
-  font-family: var(--font-sans);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--line);
-}
-
-.navbar-brand {
-  color: var(--lightest-slate) !important;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.navbar-brand:hover {
-  color: var(--green-bright) !important;
-}
-
-.nav-link {
-  color: var(--slate) !important;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  text-transform: lowercase;
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-  color: var(--green-bright) !important;
-}
-
-@media only screen and (min-width: 992px) {
-  .navbar .me-auto {
-    margin-left: 18px;
-    gap: 6px;
+    background-color: var(--navy) !important;
+    color: var(--lightest-slate) !important;
+    font-family: 'NTR';
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lightest-navy);
   }
-}
 
-@media only screen and (max-width: 991px) {
-  .navbar {
-    background-color: rgba(11, 13, 18, 0.94) !important;
-  }
-}
-
-@media only screen and (max-width: 800px) {
   .navbar-brand {
-    display: none;
+    color: var(--lightest-slate) !important;
+  }
+
+  .navbar-brand:hover {
+    color: var(--green-bright) !important;
   }
 
   .nav-link {
-    display: block;
-    padding: 12px 0;
-    font-size: 14px;
+    color: var(--lightest-slate) !important;
+    transition: color 0.2s ease;
   }
 
-  .navbar-toggler:focus {
-    box-shadow: none !important;
-    outline: none !important;
-  }
-
-  .nav-link:focus,
-  .nav-link:active,
   .nav-link:hover {
     color: var(--green-bright) !important;
   }
-}
+
+  @media only screen and (max-width: 800px) {
+    .navbar-brand  {
+        display: none;
+    }
+  
+    .nav-link {
+        display: block;
+        padding: 12px 0;
+      }
+
+    .navbar-toggler:focus {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    .nav-link:focus, .nav-link:active, .nav-link:hover {
+        color: var(--green-bright) !important;
+    }
+  }

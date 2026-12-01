@@ -1,30 +1,14 @@
-/*
-  Design tokens. The variable names are inherited from the original layout,
-  so "navy" is the page ink and "green" is the single accent colour.
-  To change the accent, edit --green-bright and --accent-rgb together.
-*/
 :root {
-  --dark-navy: #07090d;
-  --navy: #0b0d12;
-  --light-navy: #11141b;
-  --lightest-navy: #1f2531;
-  --navy-shadow: rgba(3, 4, 7, 0.7);
-  --line: rgba(230, 234, 240, 0.09);
-  --line-strong: rgba(230, 234, 240, 0.17);
-  --slate: #8a92a2;
-  --light-slate: #b3bac6;
-  --lightest-slate: #e6eaf0;
-  --white: #f6f8fb;
-  --green-bright: #62d0ff;
-  --accent-rgb: 98, 208, 255;
-  --green-tint: rgba(var(--accent-rgb), 0.1);
+  --dark-navy: #020c1b;
+  --navy: #0a192f;
+  --light-navy: #112240;
+  --lightest-navy: #233554;
+  --navy-shadow: rgba(2, 12, 27, 0.7);
+  --slate: #8892b0;
+  --light-slate: #a8b2d1;
+  --lightest-slate: #ccd6f6;
+  --white: #e6f1ff;
+  --green-bright: #64ffda;
+  --green-tint: rgba(100, 255, 218, 0.1);
   --yellow: #ffd166;
-
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas,
-    monospace;
-  --font-serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
-
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

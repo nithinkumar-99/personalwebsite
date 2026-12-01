@@ -58,16 +58,14 @@ const Projects = () => {
   return (
     <div id="projects">
       <div className="section-header ">
-        <span className="section-title">
-          <span className="section-slash">/</span>projects
-        </span>
+        <span className="section-title">/ software</span>
         <a
           href={links.github}
           className="explore-link"
           target="_blank"
           rel="noopener noreferrer"
         >
-          View my GitHub
+          View all projects
         </a>
       </div>
       <div className="spotlight-projects-desktop">

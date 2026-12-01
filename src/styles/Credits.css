@@ -1,101 +1,14 @@
-#contact {
-  margin: auto;
-  max-width: 1000px;
-  width: 100%;
-  padding: 80px 0 0;
-}
-
-/* The largest type on the page is the invitation to get in touch. */
-.signoff {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.12em;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(88px, 17vw, 220px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--lightest-slate);
-  transition:
-    color 0.4s ease,
-    text-shadow 0.4s ease;
-}
-
-.signoff-arrow {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: 300;
-  font-size: 0.42em;
-  color: var(--green-bright);
-  transition: transform 0.5s var(--ease);
-}
-
-.signoff:hover {
-  color: var(--green-bright);
-  text-shadow: 0 0 80px rgba(var(--accent-rgb), 0.45);
-}
-
-.signoff:hover .signoff-arrow {
-  transform: translate(0.12em, -0.12em);
-}
-
-.signoff-row {
+#credits {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 28px;
-  margin-top: 46px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--slate);
-}
-
-.signoff-links {
-  display: flex;
-  gap: 26px;
-}
-
-.signoff-links a {
-  color: var(--light-slate);
-}
-
-.signoff-links a:hover {
-  color: var(--green-bright);
-}
-
-.signoff-row time {
-  color: var(--light-slate);
-  font-variant-numeric: tabular-nums;
+  align-items: center;
+  padding-top: 60px;
 }
 
 .ending-credits {
-  font-family: var(--font-sans);
+  font-family: "NTR", sans-serif;
   color: var(--slate);
+  text-align: center;
   width: 100%;
-  font-size: 13.5px;
-  padding: 34px 0 44px;
-}
-
-.ending-credits a {
-  color: var(--light-slate);
-}
-
-.ending-credits a:hover {
-  color: var(--green-bright);
-}
-
-@media only screen and (max-width: 800px) {
-  #contact {
-    padding-top: 50px;
-  }
-
-  .signoff-row {
-    margin-top: 30px;
-  }
+  font-size: 16px;
+  padding-bottom: 40px;
 }

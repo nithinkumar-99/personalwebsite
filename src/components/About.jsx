@@ -6,10 +6,10 @@ import { stack } from "../data/site";
 const About = () => {
   const one = (
     <p>
-      I am an <b>MBA candidate</b> at{" "}
-      <a href="https://business.columbia.edu/">Columbia Business School</a>,
-      class of 2027, and I work on Impact at{" "}
-      <a href="https://elevenlabs.io/">ElevenLabs</a>. Before New York I was
+      I am an <b>MBA candidate</b> at
+      <a href="https://business.columbia.edu/"> Columbia Business School</a>,
+      class of 2027, and I work on Impact at
+      <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York I was
       at Sarvam, MSD, Stellaris Venture Partners, and Boston Consulting Group.
       I studied at IIT Bombay.
     </p>
@@ -26,9 +26,7 @@ const About = () => {
     <div id="about">
       <FadeInSection>
         <div className="section-header ">
-          <span className="section-title">
-            <span className="section-slash">/</span>about me
-          </span>
+          <span className="section-title">/ about me</span>
         </div>
         <div className="about-content">
           <div className="about-description">

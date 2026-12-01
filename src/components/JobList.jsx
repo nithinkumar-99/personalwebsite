@@ -74,13 +74,12 @@ const JobList = () => {
         sx={{ 
           borderRight: isMobile ? 0 : 1, 
           borderBottom: isMobile ? 1 : 0,
-          flexShrink: 0,
-          borderColor: "var(--line-strong)",
+          borderColor: "var(--lightest-navy)",
           "& .MuiTabs-indicator": {
             backgroundColor: "var(--green-bright)"
           },
           "& .MuiTabs-flexContainer": {
-            borderBottom: isMobile ? "1px solid var(--line-strong)" : "none"
+            borderBottom: isMobile ? "1px solid var(--lightest-navy)" : "none"
           }
         }}
       >
@@ -91,9 +90,8 @@ const JobList = () => {
             {...a11yProps(i, isMobile)} 
             sx={{
               color: "var(--slate)",
-              fontFamily: "var(--font-mono)",
-              fontSize: "13px",
-              letterSpacing: "0.02em",
+              fontFamily: "NTR",
+              fontSize: "14px",
               textAlign: isMobile ? "center" : "left",
               alignItems: isMobile ? "center" : "flex-start",
               textTransform: "none",

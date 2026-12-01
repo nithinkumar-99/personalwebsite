@@ -5,35 +5,56 @@
 }
 
 .joblist-job-title {
-  font-family: var(--font-sans);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: "NTR", sans-serif;
+  font-size: 28px;
+  font-weight: bold;
   color: var(--lightest-slate);
 }
 
 .joblist-job-company {
-  font-family: var(--font-sans);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: "NTR", sans-serif;
+  font-size: 28px;
   color: var(--green-bright);
+  font-weight: bold;
 }
 
 .joblist-duration {
-  padding-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.12em;
+  font-family: "NTR", sans-serif;
+  font-size: 18px;
   color: var(--slate);
+}
+
+#vertical-tabpanel {
+  margin-top: -28px;
+  padding-left: 25px;
+}
+
+.MuiTab-wrapper {
+  font-size: 16px;
+  text-align: left;
+  align-items: flex-start !important;
+  font-family: "NTR", sans-serif;
 }
 
 .MuiButtonBase-root {
   outline: none !important;
+  color: var(--lightest-slate) !important;
 }
 
+.PrivateTabIndicator-colorSecondary-5 {
+  background-color: var(--green-bright) !important;
+}
+.jss5 {
+  background-color: var(--green-bright) !important;
+}
+.makeStyles-tabs-2 {
+  border-right: 1px solid var(--lightest-navy) !important;
+}
 #experience .MuiTab-root {
   padding: 6px 20px;
+}
+.MuiButtonBase-root:focus {
+  color: var(--green-bright) !important;
 }
 
 ul {
@@ -42,7 +63,7 @@ ul {
 }
 
 .job-description li::before {
-  content: "▹";
+  content: "▹    ";
   color: var(--green-bright);
   position: absolute;
   left: 0;
@@ -51,22 +72,22 @@ ul {
 .job-description li {
   position: relative;
   padding-left: 30px;
-  padding-bottom: 14px;
-  font-size: 17px;
-  line-height: 1.6;
+  padding-bottom: 16px;
+  font-size: 18px;
   color: var(--slate);
 }
 
 .job-description {
   padding-top: 24px;
   max-width: 650px;
-  font-family: var(--font-sans);
-  font-size: 17px;
+  font-family: "NTR", sans-serif;
+  font-size: 20px;
 }
 
 .job-description a,
 .job-description b {
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: bold;
 }
 
 @media only screen and (max-width: 800px) {
@@ -76,12 +97,17 @@ ul {
     padding-right: unset;
   }
 
-  .joblist-job-title,
-  .joblist-job-company {
-    font-size: 20px;
+  .makeStyles-root-1 {
+    height: unset !important;
+    width: unset;
+    flex-direction: column;
   }
 
-  .job-description li {
-    font-size: 16px;
+  .joblist-job-title {
+    font-size: 22px;
+  }
+
+  .joblist-job-company {
+    font-size: 22px;
   }
 }
