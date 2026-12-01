@@ -1,26 +1,28 @@
-.skip {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
-.skip:focus {
-  position: fixed;
-  top: 0.6rem;
-  left: 1rem;
-  width: auto;
-  height: auto;
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
   margin: 0;
-  overflow: visible;
-  clip: auto;
-  background: #141820;
-  color: #f4f7fb;
-  padding: 0.5rem 0.8rem;
-  z-index: 40;
+  width: 100%;
+  min-height: 100vh;
+  font-family: "NTR", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0f131b;
+  color: #d6dde9;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
 }

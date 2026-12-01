@@ -1,28 +1,19 @@
+import React from "react";
+import JobList from "./JobList";
+import "../styles/Experience.css";
 import FadeInSection from "./FadeInSection";
-import { path } from "../data/site";
 
-export default function Experience() {
+const Experience = () => {
   return (
-    <section id="path" className="section section-alt">
+    <div id="experience">
       <FadeInSection>
-        <div className="section-head">
-          <p className="section-index">03 / Path</p>
-          <h2>Technology, then the way it reaches people.</h2>
+        <div className="section-header ">
+          <span className="section-title">/ experience</span>
         </div>
-        <ol className="path-list">
-          {path.map((item) => (
-            <li key={`${item.years}-${item.role}`} className="path-row">
-              <span className="path-years">{item.years}</span>
-              <span className="path-org">{item.org}</span>
-              <span className="path-role">
-                <span>{item.role}</span>
-                <span className="path-detail">{item.detail}</span>
-              </span>
-              <span className="path-place">{item.place}</span>
-            </li>
-          ))}
-        </ol>
+        <JobList />
       </FadeInSection>
-    </section>
+    </div>
   );
-}
+};
+
+export default Experience;

@@ -170,18 +170,43 @@
   transform: scale(1.01);
 }
 
+.carousel-inner {
+  background-color: var(--light-navy);
+}
+
 .carousel img {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: right center;
   height: 100%;
-  opacity: 0.5;
 }
 
 .carousel-caption {
   font-family: "NTR", sans-serif;
-  max-width: 500px;
+  max-width: 440px;
   right: unset !important;
-  left: 25% !important;
+  left: 7% !important;
+  bottom: 14% !important;
+  text-align: left;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--light-slate);
   user-select: none;
+}
+
+.carousel-caption .techStack {
+  padding: 14px 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: var(--green-bright);
+}
+
+.carousel-caption .external-links a {
+  color: var(--lightest-slate);
+}
+
+.carousel-caption .external-links a:hover {
+  color: var(--green-bright);
 }
 
 .carousel-caption h3 {
@@ -230,7 +255,9 @@
 
   .spotlight-mobile-image img {
     width: 100%;
-    height: auto;
+    height: 300px;
+    object-fit: cover;
+    object-position: 90% top;
     display: block;
   }
 

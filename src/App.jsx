@@ -1,28 +1,25 @@
+import React from "react";
 import Intro from "./components/Intro";
-import Ribbon from "./components/Ribbon";
 import Experience from "./components/Experience";
 import About from "./components/About";
-import Work from "./components/Work";
-import Contact from "./components/Contact";
+import Projects from "./components/Projects";
+import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
-import "./styles/site.css";
+import "./App.css";
+import "./styles/Global.css";
 
 function App() {
   return (
-    <>
-      <a className="skip" href="#work">
-        Skip to work
-      </a>
+    <div className="App">
       <NavBar />
-      <main>
+      <div id="content">
         <Intro />
-        <Ribbon />
-        <Work />
-        <Experience />
         <About />
-      </main>
-      <Contact />
-    </>
+        <Experience />
+        <Projects />
+        <Credits />
+      </div>
+    </div>
   );
 }
 

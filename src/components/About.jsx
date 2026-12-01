@@ -1,35 +1,53 @@
+import React from "react";
+import "../styles/About.css";
 import FadeInSection from "./FadeInSection";
-import { facts } from "../data/site";
+import { stack } from "../data/site";
 
-export default function About() {
+const About = () => {
+  const one = (
+    <p>
+      I am an <b>MBA candidate</b> at
+      <a href="https://business.columbia.edu/"> Columbia Business School</a>,
+      class of 2027, and I work on Impact at
+      <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York I was
+      at Sarvam, MSD, Stellaris Venture Partners, and Boston Consulting Group.
+      I studied at IIT Bombay.
+    </p>
+  );
+  const two = (
+    <p>
+      At Columbia I am a Kravis Scholar and Co-President of the student
+      government, and I made the Dean's List in both semesters of my first
+      year.
+    </p>
+  );
+
   return (
-    <section id="about" className="section">
+    <div id="about">
       <FadeInSection>
-        <div className="about-grid">
-          <div>
-            <p className="section-index">04 / About</p>
-            <h2>Columbia, and IIT Bombay before that.</h2>
-            <p className="about-copy">
-              I am an MBA candidate at Columbia Business School, class of 2027.
-              I am Co-President of the student government with Myria Chen.
-              Columbia named me a Kravis Scholar, and I made the Dean's List in
-              both semesters of my first year.
-            </p>
-            <p className="about-copy">
-              I studied at IIT Bombay from 2016 to 2020. The jobs before New
-              York were Sarvam, MSD, Stellaris, and BCG.
-            </p>
+        <div className="section-header ">
+          <span className="section-title">/ about me</span>
+        </div>
+        <div className="about-content">
+          <div className="about-description">
+            {one}
+            {"Here is what I have been building with lately:"}
+            <ul className="tech-stack">
+              {stack.map((techItem, i) => (
+                <FadeInSection key={i} delay={(i + 1) * 100 + "ms"}>
+                  <li>{techItem}</li>
+                </FadeInSection>
+              ))}
+            </ul>
+            {two}
           </div>
-          <dl className="facts">
-            {facts.map(([label, value]) => (
-              <div key={label} className="fact">
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="about-image">
+            <img alt="Nithin Kumar" src={"/assets/me.jpg"} />
+          </div>
         </div>
       </FadeInSection>
-    </section>
+    </div>
   );
-}
+};
+
+export default About;

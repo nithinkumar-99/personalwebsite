@@ -1,33 +1,62 @@
-import { useEffect, useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { Container, Nav, Navbar } from "react-bootstrap";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import "../styles/NavBar.css";
 import { links } from "../data/site";
 
-export default function NavBar() {
-  const [onDark, setOnDark] = useState(true);
+const NavBar = () => {
+  const [expanded, setExpanded] = useState(false);
+  const scrollPos = useRef(0);
 
   useEffect(() => {
-    const intro = document.getElementById("intro");
-    const onScroll = () => {
-      if (!intro) return;
-      setOnDark(intro.getBoundingClientRect().bottom > 80);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (expanded) {
+      scrollPos.current = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollPos.current}px`;
+      document.body.style.width = "100%";
+    } else {
+      const scrollY = document.body.style.top;
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      if (scrollY) {
+        window.scrollTo(0, parseInt(scrollY || "0") * -1);
+      }
+    }
+  }, [expanded]);
 
   return (
-    <header className={onDark ? "nav nav-on-dark" : "nav is-scrolled"}>
-      <a className="nav-mark" href="#intro">
-        Nithin Kumar
-      </a>
-      <nav className="nav-links" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#path">Path</a>
-        <a href="#about">About</a>
-      </nav>
-      <a className="nav-ext" href={links.linkedin} target="_blank" rel="noreferrer">
-        LinkedIn
-      </a>
-    </header>
+    <Navbar
+      fixed="top"
+      expand="lg"
+      className="navbar"
+      data-bs-theme="dark"
+      expanded={expanded}
+      onToggle={(isExpanded) => setExpanded(isExpanded)}
+    >
+      <Container>
+        <Navbar.Brand href="#intro">Nithin Kumar</Navbar.Brand>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="me-auto" onSelect={() => setExpanded(false)}>
+            <Nav.Link href="#intro">Home</Nav.Link>
+            <Nav.Link href="#about">About</Nav.Link>
+            <Nav.Link href="#experience">Experience</Nav.Link>
+            <Nav.Link href="#projects">Projects</Nav.Link>
+          </Nav>
+          <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
+            <Nav.Link href={links.github} target="_blank" aria-label="GitHub">
+              <GitHubIcon style={{ fontSize: 19 }} />
+            </Nav.Link>
+            <Nav.Link href={links.linkedin} target="_blank" aria-label="LinkedIn">
+              <LinkedInIcon style={{ fontSize: 21 }} />
+            </Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   );
-}
+};
+
+export default NavBar;
