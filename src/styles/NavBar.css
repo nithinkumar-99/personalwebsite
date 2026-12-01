@@ -24,6 +24,25 @@
     color: var(--green-bright) !important;
   }
 
+  /* Brittany Chiang–style outline button for the resume PDF. */
+  .navbar .resume-button {
+    color: var(--green-bright) !important;
+    border: 1px solid var(--green-bright);
+    border-radius: 4px;
+    padding: 6px 14px !important;
+    margin-left: 8px;
+    line-height: 1;
+    transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  .navbar .resume-button:hover,
+  .navbar .resume-button:focus {
+    color: var(--green-bright) !important;
+    background-color: var(--green-tint);
+    box-shadow: 3px 3px 0 0 var(--green-bright);
+    transform: translate(-3px, -3px);
+  }
+
   @media only screen and (max-width: 800px) {
     .navbar-brand  {
         display: none;
@@ -41,5 +60,20 @@
 
     .nav-link:focus, .nav-link:active, .nav-link:hover {
         color: var(--green-bright) !important;
+    }
+
+    .navbar .resume-button {
+      display: inline-block;
+      margin: 8px 0 4px;
+      width: fit-content;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .navbar .resume-button:hover,
+    .navbar .resume-button:focus {
+      box-shadow: none;
+      transform: none;
+      background-color: var(--green-tint);
     }
   }

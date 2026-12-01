@@ -47,6 +47,14 @@ const NavBar = () => {
             <Nav.Link href="/#experience">Experience</Nav.Link>
             <Nav.Link href="/#projects">Software</Nav.Link>
             {art.length > 0 && <Nav.Link href="/#art">Art</Nav.Link>}
+            <Nav.Link
+              href={links.resume}
+              className="resume-button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume
+            </Nav.Link>
           </Nav>
           <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
             <Nav.Link href={links.email} aria-label="Email">

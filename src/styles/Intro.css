@@ -164,6 +164,10 @@
     line-height: 1.4;
   }
 
+  .intro-ctas {
+    justify-content: center;
+  }
+
   .intro-contact {
     font-size: 16px;
     padding: 10px 24px;
