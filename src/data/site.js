@@ -21,6 +21,16 @@ export const spotlight = [
 
 // Repositories listed here are skipped in the grid, because they already
 // appear in the carousel. Use the "owner/name" form.
+// Art for the "/ art" section and the /art gallery page. Put the image
+// files in public/assets/art and list them here, for example:
+//   { src: "/assets/art/harbour.jpg", title: "harbour" }
+// The first six show on the home page and the gallery shows all of them.
+// The section and its nav link stay hidden while this list is empty.
+export const art = [];
+
+// One or two sentences shown under the art heading. Optional.
+export const artIntro = "";
+
 export const spotlightRepos = ["dg3496/united-trip-planner"];
 
 export const experience = {

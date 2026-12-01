@@ -3,7 +3,7 @@ import { Container, Nav, Navbar } from "react-bootstrap";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import "../styles/NavBar.css";
-import { links } from "../data/site";
+import { art, links } from "../data/site";
 
 const NavBar = () => {
   const [expanded, setExpanded] = useState(false);
@@ -36,15 +36,16 @@ const NavBar = () => {
       onToggle={(isExpanded) => setExpanded(isExpanded)}
     >
       <Container>
-        <Navbar.Brand href="#intro">Nithin Kumar</Navbar.Brand>
+        <Navbar.Brand href="/">Nithin Kumar</Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto" onSelect={() => setExpanded(false)}>
-            <Nav.Link href="#intro">Home</Nav.Link>
-            <Nav.Link href="#about">About</Nav.Link>
-            <Nav.Link href="#experience">Experience</Nav.Link>
-            <Nav.Link href="#projects">Projects</Nav.Link>
-            <Nav.Link href="#contact">Contact</Nav.Link>
+            <Nav.Link href="/#intro">Home</Nav.Link>
+            <Nav.Link href="/#about">About</Nav.Link>
+            <Nav.Link href="/#experience">Experience</Nav.Link>
+            <Nav.Link href="/#projects">Projects</Nav.Link>
+            {art.length > 0 && <Nav.Link href="/#art">Art</Nav.Link>}
+            <Nav.Link href="/#contact">Contact</Nav.Link>
           </Nav>
           <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
             <Nav.Link href={links.github} target="_blank" aria-label="GitHub">

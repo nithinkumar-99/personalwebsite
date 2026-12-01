@@ -1,0 +1,290 @@
+.robot-game-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 900;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.game-toggle-fixed {
+  position: fixed;
+  top: 74px;
+  left: 20px;
+  z-index: 1031;
+  pointer-events: all;
+}
+
+.game-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-info-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(11, 13, 18, 0.85);
+  border: 1px solid var(--line-strong);
+  color: var(--slate);
+  font-size: 14px;
+  font-style: italic;
+  font-family: var(--font-serif);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.game-info-btn:hover,
+.game-info-btn:focus-visible {
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+}
+
+.game-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 13, 18, 0.85);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px 6px 11px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.game-toggle-btn:hover {
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+}
+.game-toggle-btn.game-toggle-btn--on {
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.game-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--slate);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.game-toggle-btn--on .game-toggle-dot {
+  background: var(--green-bright);
+  box-shadow: 0 0 5px var(--green-bright);
+  animation: robot-pulse 1.8s ease-in-out infinite;
+}
+
+.robot-game-info {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: rgba(11, 13, 18, 0.93);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: 10px;
+  padding: 12px 16px 11px;
+  min-width: 190px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: all;
+  animation: robot-info-in 0.3s ease;
+}
+
+.robot-game-info-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  margin-bottom: 9px;
+  opacity: 0.8;
+}
+
+.robot-game-info-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--light-slate);
+  margin-bottom: 5px;
+}
+
+.robot-game-key {
+  display: inline-block;
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  min-width: 48px;
+  text-align: center;
+}
+
+.robot-game-info-goal {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--slate);
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.1);
+}
+
+.robot-game-status {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(11, 13, 18, 0.95);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 30px 48px;
+  z-index: 901;
+  text-align: center;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: all;
+  animation: robot-status-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.robot-game-status--won {
+  border-color: rgba(191, 159, 212, 0.45);
+}
+.robot-game-status--dead {
+  border-color: rgba(255, 100, 100, 0.35);
+}
+
+.robot-game-status-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--lightest-slate);
+  margin-bottom: 8px;
+}
+.robot-game-status--won .robot-game-status-title {
+  color: #bf9fd4;
+}
+.robot-game-status--dead .robot-game-status-title {
+  color: #ff6b6b;
+}
+
+.robot-game-status-sub {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--slate);
+  margin-bottom: 22px;
+}
+
+.robot-game-status-btn {
+  background: none;
+  border: 1px solid var(--green-bright);
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.robot-game-status-btn:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  transform: translateY(-2px);
+}
+
+.robot-game-status-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+@keyframes robot-info-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes robot-status-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes robot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.cell-counter {
+  position: fixed;
+  top: 74px;
+  right: 20px;
+  z-index: 1031;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 13, 18, 0.85);
+  border: 1px solid rgba(191, 159, 212, 0.32);
+  border-radius: 20px;
+  padding: 6px 14px 6px 11px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.cell-counter-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bf9fd4;
+  box-shadow: 0 0 6px rgba(144, 96, 192, 0.6);
+  flex-shrink: 0;
+  animation: cell-glow 2s ease-in-out infinite;
+}
+
+.cell-counter-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--light-slate);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cell-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(144, 96, 192, 0.5); }
+  50%       { box-shadow: 0 0 10px rgba(144, 96, 192, 0.9); }
+}
+
+/* The game needs a keyboard, so it is left out on small screens. */
+@media (max-width: 800px) {
+  .game-toggle-fixed,
+  .game-info-btn,
+  .robot-game-canvas,
+  .robot-game-info,
+  .robot-game-status,
+  .cell-counter {
+    display: none;
+  }
+}
