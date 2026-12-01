@@ -58,7 +58,9 @@ const Projects = () => {
   return (
     <div id="projects">
       <div className="section-header ">
-        <span className="section-title">/ projects</span>
+        <span className="section-title">
+          <span className="section-slash">/</span>projects
+        </span>
         <a
           href={links.github}
           className="explore-link"

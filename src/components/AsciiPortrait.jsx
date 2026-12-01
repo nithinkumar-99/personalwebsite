@@ -226,7 +226,11 @@ const AsciiPortrait = () => {
         p.x += p.vx;
         p.y += p.vy;
 
-        ctx.fillStyle = `rgba(159, 216, 255, ${p.currentAlpha})`;
+        // Brighter parts of the photo lean from the accent toward white.
+        const lift = Math.max(0, Math.min(1, (p.baseAlpha - 0.4) / 0.6));
+        const r = Math.round(98 + lift * 132);
+        const g = Math.round(208 + lift * 36);
+        ctx.fillStyle = `rgba(${r}, ${g}, 255, ${Math.min(1, p.currentAlpha * 1.15)})`;
         ctx.fillText(p.char, p.x, p.y);
       });
     };

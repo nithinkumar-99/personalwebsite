@@ -5,12 +5,14 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
+import Ambient from "./components/Ambient";
 import "./App.css";
 import "./styles/Global.css";
 
 function App() {
   return (
     <div className="App">
+      <Ambient />
       <NavBar />
       <div id="content">
         <Intro />

@@ -7,7 +7,9 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(300px, 1fr));
-  grid-gap: 10px;
+  grid-gap: 12px;
+  margin: 0;
+  padding: 0;
 }
 @media (max-width: 1080px) {
   .projects-grid {
@@ -20,18 +22,20 @@
   cursor: default;
   display: flex;
   flex-direction: column;
-  /* align-items: flex-start; */
-  position: relative;
   height: 100%;
   padding: 2rem 1.75rem;
   background-color: var(--light-navy);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition: all 0.3s var(--ease);
 }
 
-.projects-card:hover {
-  transform: translateY(-7px);
-  background-color: var(--lightest-navy);
+@media (hover: hover) {
+  .projects-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(var(--accent-rgb), 0.4);
+    box-shadow: 0 24px 60px -30px rgba(var(--accent-rgb), 0.45);
+  }
 }
 
 .project-card-link {
@@ -53,10 +57,8 @@
 
 #projects .section-header::after {
   order: 1;
-  flex-grow: 1;
-  width: auto;
+  flex: 1 1 auto;
 }
-
 
 .card-header {
   margin-top: -20px;
@@ -65,39 +67,46 @@
   flex-direction: row;
   justify-content: space-between;
   border-bottom: none !important;
+  background: none !important;
 }
+
 .folder-icon {
   color: var(--green-bright);
 }
 
 .explore-link {
   order: 2;
-  margin-left: 20px;
-  font-family: "NTR", sans-serif;
-  font-size: 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
   color: var(--green-bright);
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: all 0.3s var(--ease);
   white-space: nowrap;
   display: flex;
   align-items: center;
 }
 
 .explore-link:hover {
-  color: var(--lightest-slate) !important;
+  color: var(--white) !important;
   transform: translateX(5px);
 }
 
 .explore-link::after {
   content: "\2192";
   margin-left: 8px;
-  font-size: 20px;
+  font-size: 16px;
+}
+
+.external-links a {
+  color: var(--light-slate);
 }
 
 .github-icon {
   margin-top: 6px;
 }
-.github-icon:hover {
+
+.external-links a:hover {
   color: var(--green-bright);
 }
 
@@ -106,43 +115,29 @@
 }
 
 .card-title {
-  font-family: "NTR", sans-serif;
+  font-family: var(--font-sans);
   color: var(--lightest-slate);
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding-bottom: 8px;
 }
-
 
 .card-desc {
-  font-family: "NTR", sans-serif;
+  font-family: var(--font-sans);
   color: var(--slate);
-  font-size: 18px;
-  padding-bottom: 40px;
-}
-
-.project-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: "NTR", sans-serif;
-  font-size: 14px;
-  color: var(--green-bright);
-  border: 1px solid var(--green-bright);
-  border-radius: 4px;
-  padding: 4px 10px;
-  text-decoration: none;
-  margin-bottom: 16px;
-  transition: background 0.2s;
-}
-
-.project-badge:hover {
-  background: rgba(100, 255, 218, 0.08);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-bottom: 34px;
 }
 
 .card-tech {
-  font-family: "NTR", sans-serif;
+  margin-top: auto;
+  font-family: var(--font-mono);
   color: var(--slate);
-  font-size: 16px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .spotlight-projects-desktop {
@@ -163,15 +158,17 @@
 .carousel-inner {
   height: 500px;
   border-radius: 24px;
-  box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+  border: 1px solid var(--line);
+  background-color: var(--light-navy);
+  box-shadow: 0 40px 90px -50px rgba(var(--accent-rgb), 0.35);
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.5s ease;
 }
 
 .carousel-inner:hover {
-  transform: scale(1.01);
-}
-
-.carousel-inner {
-  background-color: var(--light-navy);
+  transform: scale(1.008);
+  border-color: rgba(var(--accent-rgb), 0.32);
 }
 
 .carousel img {
@@ -181,51 +178,34 @@
 }
 
 .carousel-caption {
-  font-family: "NTR", sans-serif;
-  max-width: 440px;
+  font-family: var(--font-sans);
+  max-width: 430px;
   right: unset !important;
   left: 7% !important;
   bottom: 14% !important;
   text-align: left;
-  font-size: 19px;
-  line-height: 1.45;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--light-slate);
   user-select: none;
 }
 
-.carousel-caption .techStack {
-  padding: 14px 0 10px;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  color: var(--green-bright);
-}
-
-.carousel-caption .external-links a {
-  color: var(--lightest-slate);
-}
-
-.carousel-caption .external-links a:hover {
-  color: var(--green-bright);
-}
-
 .carousel-caption h3 {
-  font-size: 38px;
-  font-weight: bold;
-  color: var(--lightest-slate);
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--white);
 }
 
-.carousel-caption p {
-  font-family: "NTR", sans-serif;
-  font-weight: bold;
-  font-size: 18px;
-  color: var(--lightest-slate);
-}
-
-.carousel-caption p.techStack {
-  font-family: "NTR", sans-serif;
-  font-size: 14px;
-  font-weight: bold;
+.carousel-caption .techStack {
+  padding: 18px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
   color: var(--green-bright);
 }
 
@@ -262,7 +242,7 @@
   }
 
   #projects {
-    padding: 60px 20px;
+    padding: 60px 0;
   }
 
   #projects .section-header {
@@ -273,7 +253,6 @@
   #projects .section-header::after {
     display: none;
   }
-
 
   .explore-link {
     width: 100%;

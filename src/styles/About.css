@@ -5,10 +5,12 @@
 }
 
 .about-description ul {
-  padding-top: 20px;
+  padding: 18px 0 22px;
+  margin: 0;
   list-style-type: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 6px 0;
 }
 
 @media only screen and (max-width: 480px) {
@@ -19,13 +21,15 @@
 
 .about-description li {
   position: relative;
-  padding-left: 20px;
-  font-size: 18px;
-  color: var(--slate);
+  padding-left: 22px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--light-slate);
 }
 
 .about-description li::before {
-  content: "▹    ";
+  content: "▹";
   color: var(--green-bright);
   position: absolute;
   left: 0;
@@ -34,34 +38,58 @@
 .about-content {
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
 }
 
 .about-description {
-  font-family: "NTR", sans-serif;
+  font-family: var(--font-sans);
   color: var(--slate);
   max-width: 600px;
-  font-size: 22px;
-  text-align: justify;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: left;
   margin: 0;
 }
 
-.about-description a,
+.about-description p {
+  margin-bottom: 1.1em;
+}
+
 .about-description b {
-  font-size: 21px;
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--lightest-slate);
+}
+
+.about-description a {
+  font-weight: 500;
+  color: var(--lightest-slate);
+  background-image: linear-gradient(var(--green-bright), var(--green-bright));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition:
+    color 0.2s ease,
+    background-size 0.3s var(--ease);
+}
+
+.about-description a:hover {
+  color: var(--green-bright);
 }
 
 .about-image {
   padding-left: 40px;
+  transition: transform 0.4s var(--ease);
 }
 
 .about-image img {
   max-width: 300px;
   height: auto;
-  border-radius: 10px;
+  border-radius: 14px;
   margin-left: 30px;
-  box-shadow: 6px 13px 23px -5px rgba(0, 0, 0, 0.46);
-  border: none;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75);
+  filter: saturate(0.92);
+  transition: filter 0.4s ease;
 }
 
 @media only screen and (max-width: 788px) {
@@ -74,6 +102,10 @@
   transform: translateY(-7px);
 }
 
+.about-image:hover img {
+  filter: saturate(1.05);
+}
+
 @media only screen and (max-width: 600px) {
   #about {
     padding: 60px 0;
@@ -82,13 +114,7 @@
   }
 
   .about-description {
-    font-size: 18px;
-    text-align: justify;
-  }
-
-  .about-description a,
-  .about-description b {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .about-image img {
