@@ -1,44 +1,8 @@
 import React, { useRef, useEffect, useState } from "react";
+import { calculateSize, gridFor, loadPortrait } from "./portraitData";
 
-// The portrait is drawn from /profile.png (a cut-out with a transparent
-// background). Replace that file to change the portrait.
-
-// Module-level cache to persist between remounts
-const memoryCache = {};
-
-// Framing and tone for the portrait.
-//   zoom      how large the photo is drawn relative to the canvas
-//   top       where the top of the photo sits, as a share of the canvas
-//   detail    how strongly local contrast is raised
-//   gamma     above 1 darkens the midtones, so only highlights reach "@"
-//   edge      width of the fade at the sides and bottom
-//   chin      where the face ends, as a share of the canvas height
-//   bodyFade  how much the body dims by the bottom edge
-const FRAME = {
-  zoom: 1.12,
-  top: -0.02,
-  detail: 0.8,
-  gamma: 1.2,
-  edge: 0.16,
-  chin: 0.69,
-  bodyFade: 0.4,
-};
-
-// Character size and spacing for a given canvas size.
-const gridFor = (size) => {
-  const fontSize = size <= 280 ? 4.5 : 6;
-  return { fontSize, colGap: fontSize * 0.68, rowGap: fontSize };
-};
-
-const calculateSize = (width) => {
-  if (width <= 480) {
-    return Math.min(220, width - 40);
-  } else if (width <= 768) {
-    return Math.min(280, width - 60);
-  } else {
-    return 400;
-  }
-};
+// The flat portrait, drawn on a 2D canvas. It is the fallback for the 3D
+// portrait when WebGL is not available.
 
 const AsciiPortrait = () => {
   const canvasRef = useRef(null);
@@ -48,9 +12,6 @@ const AsciiPortrait = () => {
   const startTimeRef = useRef(null);
   const [size, setSize] = useState(() => calculateSize(window.innerWidth));
   const [dataReady, setDataReady] = useState(false);
-
-  // ASCII character set from sparse to dense
-  const chars = " .:-=+*#%@".split("");
 
   useEffect(() => {
     const updateSize = () => {
@@ -80,165 +41,18 @@ const AsciiPortrait = () => {
     }));
   };
 
-  // Turns the photo into a grid of characters. Each cell takes the average
-  // tone of the pixels under it, the tones are stretched to use the full
-  // range, and local contrast is raised so eyes, brows, and the smile read
-  // at this size. The shoulders fade out toward the edges of the canvas.
-  const processImage = (img, targetSize) => {
-    const offscreen = document.createElement("canvas");
-    const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
-    offscreen.width = targetSize;
-    offscreen.height = targetSize;
-
-    const drawSize = targetSize * FRAME.zoom;
-    const scale = drawSize / Math.max(img.width, img.height);
-    const drawWidth = img.width * scale;
-    const drawHeight = img.height * scale;
-    offCtx.imageSmoothingQuality = "high";
-    offCtx.drawImage(
-      img,
-      (targetSize - drawWidth) / 2,
-      targetSize * FRAME.top,
-      drawWidth,
-      drawHeight
-    );
-    const pixels = offCtx.getImageData(0, 0, targetSize, targetSize).data;
-
-    const { colGap, rowGap } = gridFor(targetSize);
-    const cols = Math.floor(targetSize / colGap);
-    const rows = Math.floor(targetSize / rowGap);
-    const tone = new Float32Array(cols * rows);
-    const inside = new Uint8Array(cols * rows);
-
-    // Average tone per cell, counting only pixels that belong to the subject.
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const x0 = Math.floor(col * colGap);
-        const x1 = Math.min(targetSize, Math.ceil((col + 1) * colGap));
-        const y0 = Math.floor(row * rowGap);
-        const y1 = Math.min(targetSize, Math.ceil((row + 1) * rowGap));
-        let sum = 0;
-        let hits = 0;
-        let total = 0;
-        for (let y = y0; y < y1; y++) {
-          for (let x = x0; x < x1; x++) {
-            const i = (y * targetSize + x) * 4;
-            total++;
-            if (pixels[i + 3] > 128) {
-              sum +=
-                0.2126 * pixels[i] +
-                0.7152 * pixels[i + 1] +
-                0.0722 * pixels[i + 2];
-              hits++;
-            }
-          }
-        }
-        const cell = row * cols + col;
-        if (total && hits / total > 0.45) {
-          inside[cell] = 1;
-          tone[cell] = sum / hits / 255;
-        }
-      }
-    }
-
-    // Stretch the tones between the 2nd and 98th percentile.
-    const sorted = Array.from(tone.filter((_, i) => inside[i])).sort(
-      (a, b) => a - b
-    );
-    if (!sorted.length) return [];
-    const low = sorted[Math.floor(sorted.length * 0.02)];
-    const high = sorted[Math.floor(sorted.length * 0.98)];
-    const range = Math.max(0.001, high - low);
-    for (let i = 0; i < tone.length; i++) {
-      tone[i] = Math.max(0, Math.min(1, (tone[i] - low) / range));
-    }
-
-    // Local contrast: push each cell away from the average of its neighbours.
-    const radius = 3;
-    const sharp = new Float32Array(tone.length);
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const cell = row * cols + col;
-        if (!inside[cell]) continue;
-        let sum = 0;
-        let count = 0;
-        for (let dy = -radius; dy <= radius; dy++) {
-          for (let dx = -radius; dx <= radius; dx++) {
-            const r = row + dy;
-            const c = col + dx;
-            if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
-            const near = r * cols + c;
-            if (!inside[near]) continue;
-            sum += tone[near];
-            count++;
-          }
-        }
-        const lifted = tone[cell] + FRAME.detail * (tone[cell] - sum / count);
-        sharp[cell] = Math.pow(Math.max(0, Math.min(1, lifted)), FRAME.gamma);
-      }
-    }
-
-    const smooth = (edge0, edge1, value) => {
-      const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    };
-
-    const rawParticles = [];
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const cell = row * cols + col;
-        if (!inside[cell]) continue;
-        const u = (col + 0.5) / cols;
-        const v = (row + 0.5) / rows;
-
-        // Below the chin the tones are pulled into a narrow middle band, so
-        // the clothes stay visible without competing with the face.
-        const below = smooth(FRAME.chin - 0.04, FRAME.chin + 0.08, v);
-        const value =
-          sharp[cell] * (1 - below) + (0.3 + 0.3 * sharp[cell]) * below;
-
-        // Fade toward the sides and the bottom.
-        const side = smooth(0, FRAME.edge, Math.min(u, 1 - u));
-        const bottom = smooth(0, FRAME.edge, 1 - v);
-        const body = 1 - FRAME.bodyFade * smooth(FRAME.chin, 1, v);
-        const fade = side * bottom * body;
-        if (fade < 0.04) continue;
-
-        const charIndex = 1 + Math.round(value * (chars.length - 2));
-        const lift = Math.pow(value, 2);
-        rawParticles.push({
-          x: Number(((col + 0.5) * colGap).toFixed(1)),
-          y: Number(((row + 0.5) * rowGap).toFixed(1)),
-          char: chars[charIndex],
-          alpha: Number(((0.24 + 0.76 * value) * fade).toFixed(3)),
-          color: `rgb(${Math.round(98 + lift * 110)}, ${Math.round(
-            208 + lift * 30
-          )}, 255)`,
-        });
-      }
-    }
-    return rawParticles;
-  };
-
   useEffect(() => {
-    // 1. Check memory cache
-    if (memoryCache[size]) {
-      particlesRef.current = createParticlesFromRaw(memoryCache[size], size);
-      setDataReady(true);
-      startTimeRef.current = performance.now();
-      return;
-    }
-
-    // 2. Process the image
-    const img = new Image();
-    img.crossOrigin = "Anonymous";
-    img.src = "/profile.png";
-    img.onload = () => {
-      const raw = processImage(img, size);
-      memoryCache[size] = raw;
-      particlesRef.current = createParticlesFromRaw(raw, size);
-      setDataReady(true);
-      startTimeRef.current = performance.now();
+    let cancelled = false;
+    loadPortrait(size)
+      .then((raw) => {
+        if (cancelled) return;
+        particlesRef.current = createParticlesFromRaw(raw, size);
+        startTimeRef.current = performance.now();
+        setDataReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
     };
   }, [size]);
 
