@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Container, Nav, Navbar } from "react-bootstrap";
+import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import BorderColorIcon from "@mui/icons-material/BorderColor";
 import "../styles/NavBar.css";
 import { art, links } from "../data/site";
 
@@ -47,11 +49,17 @@ const NavBar = () => {
             {art.length > 0 && <Nav.Link href="/#art">Art</Nav.Link>}
           </Nav>
           <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
+            <Nav.Link href={links.email} aria-label="Email">
+              <EmailRoundedIcon style={{ fontSize: 20 }} />
+            </Nav.Link>
             <Nav.Link href={links.github} target="_blank" aria-label="GitHub">
               <GitHubIcon style={{ fontSize: 19 }} />
             </Nav.Link>
             <Nav.Link href={links.linkedin} target="_blank" aria-label="LinkedIn">
               <LinkedInIcon style={{ fontSize: 21 }} />
+            </Nav.Link>
+            <Nav.Link href={links.medium} target="_blank" aria-label="Medium">
+              <BorderColorIcon style={{ fontSize: 20 }} />
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>

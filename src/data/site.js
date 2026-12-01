@@ -3,6 +3,8 @@ export const github = "nithinkumar-99";
 export const links = {
   github: `https://github.com/${github}`,
   linkedin: "https://www.linkedin.com/in/nithin-kumar-ailineni",
+  medium: "https://medium.com/@nithin-kumar",
+  email: "mailto:nithin951999@gmail.com",
 };
 
 export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
