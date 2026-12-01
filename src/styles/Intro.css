@@ -75,6 +75,13 @@
   line-height: 1.5;
 }
 
+.intro-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
 .intro-contact {
   display: inline-flex;
   align-items: center;

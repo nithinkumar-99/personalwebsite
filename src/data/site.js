@@ -5,6 +5,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/nithin-kumar-ailineni",
   medium: "https://medium.com/@nithin-kumar",
   email: "mailto:nithin951999@gmail.com",
+  resume: "/Nithin_Kumar_Resume.pdf",
 };
 
 export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
