@@ -49,7 +49,3 @@ src/
 docs/screenshot.png
 vercel.json
 ```
-
-## Credit
-
-Design adapted from [Gazi Jarin's Gazi-V2](https://github.com/gazijarin/Gazi-V2). Content and customizations are Nithin's.
