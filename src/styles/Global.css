@@ -8,7 +8,9 @@
   --light-slate: #a8b2d1;
   --lightest-slate: #ccd6f6;
   --white: #e6f1ff;
-  --green-bright: #64ffda;
-  --green-tint: rgba(100, 255, 218, 0.1);
+  /* The accent. Gazi-V2 uses mint (#64ffda) here; this site uses ice blue.
+     The variable names are kept so the rest of her CSS stays untouched. */
+  --green-bright: #7ce0ff;
+  --green-tint: rgba(124, 224, 255, 0.1);
   --yellow: #ffd166;
 }
