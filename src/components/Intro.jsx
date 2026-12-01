@@ -3,14 +3,14 @@ import "../styles/Intro.css";
 import { TypeAnimation } from "react-type-animation";
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import FadeInSection from "./FadeInSection";
-import AsciiPortrait from "./AsciiPortrait";
+import Portrait from "./Portrait";
 import { links } from "../data/site";
 
 const Intro = () => {
   return (
     <div id="intro">
       <div className="intro-simulation">
-        <AsciiPortrait />
+        <Portrait />
       </div>
       <div className="intro-block">
         <div className="intro-title">
