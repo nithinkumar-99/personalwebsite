@@ -20,7 +20,6 @@ const Intro = () => {
           <span className="corner corner-br" />
           <AsciiPortrait />
         </div>
-        <div className="portrait-caption">me, in ascii</div>
       </div>
       <div className="intro-block">
         <div className="intro-eyebrow">

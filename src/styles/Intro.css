@@ -54,14 +54,6 @@
 .corner-bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
 .corner-br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
 
-.portrait-caption {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--slate);
-}
-
 .intro-block {
   display: flex;
   flex-direction: column;

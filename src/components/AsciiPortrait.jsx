@@ -6,6 +6,30 @@ import React, { useRef, useEffect, useState } from "react";
 // Module-level cache to persist between remounts
 const memoryCache = {};
 
+// Framing and tone for the portrait.
+//   zoom      how large the photo is drawn relative to the canvas
+//   top       where the top of the photo sits, as a share of the canvas
+//   detail    how strongly local contrast is raised
+//   gamma     above 1 darkens the midtones, so only highlights reach "@"
+//   edge      width of the fade at the sides and bottom
+//   chin      where the face ends, as a share of the canvas height
+//   bodyFade  how much the body dims by the bottom edge
+const FRAME = {
+  zoom: 1.12,
+  top: -0.02,
+  detail: 0.8,
+  gamma: 1.2,
+  edge: 0.16,
+  chin: 0.69,
+  bodyFade: 0.4,
+};
+
+// Character size and spacing for a given canvas size.
+const gridFor = (size) => {
+  const fontSize = size <= 280 ? 4.5 : 6;
+  return { fontSize, colGap: fontSize * 0.68, rowGap: fontSize };
+};
+
 const calculateSize = (width) => {
   if (width <= 480) {
     return Math.min(220, width - 40);
@@ -37,8 +61,8 @@ const AsciiPortrait = () => {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  const createParticlesFromRaw = (rawParticles, isMobileSize) => {
-    const fontSize = isMobileSize ? 5 : 7;
+  const createParticlesFromRaw = (rawParticles, targetSize) => {
+    const { fontSize } = gridFor(targetSize);
     return rawParticles.map((p) => ({
       x: p.x + (Math.random() - 0.5) * 400,
       y: p.y + (Math.random() - 0.5) * 400,
@@ -47,6 +71,7 @@ const AsciiPortrait = () => {
       vx: 0,
       vy: 0,
       char: p.char,
+      color: p.color,
       fontSize: fontSize,
       baseAlpha: p.alpha,
       currentAlpha: 0,
@@ -55,68 +80,150 @@ const AsciiPortrait = () => {
     }));
   };
 
+  // Turns the photo into a grid of characters. Each cell takes the average
+  // tone of the pixels under it, the tones are stretched to use the full
+  // range, and local contrast is raised so eyes, brows, and the smile read
+  // at this size. The shoulders fade out toward the edges of the canvas.
   const processImage = (img, targetSize) => {
-    const canvasWidth = targetSize;
-    const canvasHeight = targetSize;
     const offscreen = document.createElement("canvas");
-    const offCtx = offscreen.getContext("2d");
-    offscreen.width = canvasWidth;
-    offscreen.height = canvasHeight;
+    const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
+    offscreen.width = targetSize;
+    offscreen.height = targetSize;
 
-    const scale = 0.94;
-    const imgAspect = img.width / img.height;
+    const drawSize = targetSize * FRAME.zoom;
+    const scale = drawSize / Math.max(img.width, img.height);
+    const drawWidth = img.width * scale;
+    const drawHeight = img.height * scale;
+    offCtx.imageSmoothingQuality = "high";
+    offCtx.drawImage(
+      img,
+      (targetSize - drawWidth) / 2,
+      targetSize * FRAME.top,
+      drawWidth,
+      drawHeight
+    );
+    const pixels = offCtx.getImageData(0, 0, targetSize, targetSize).data;
 
-    let drawHeight = canvasHeight * scale;
-    let drawWidth = drawHeight * imgAspect;
+    const { colGap, rowGap } = gridFor(targetSize);
+    const cols = Math.floor(targetSize / colGap);
+    const rows = Math.floor(targetSize / rowGap);
+    const tone = new Float32Array(cols * rows);
+    const inside = new Uint8Array(cols * rows);
 
-    if (drawWidth > canvasWidth * scale) {
-      drawWidth = canvasWidth * scale;
-      drawHeight = drawWidth / imgAspect;
+    // Average tone per cell, counting only pixels that belong to the subject.
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const x0 = Math.floor(col * colGap);
+        const x1 = Math.min(targetSize, Math.ceil((col + 1) * colGap));
+        const y0 = Math.floor(row * rowGap);
+        const y1 = Math.min(targetSize, Math.ceil((row + 1) * rowGap));
+        let sum = 0;
+        let hits = 0;
+        let total = 0;
+        for (let y = y0; y < y1; y++) {
+          for (let x = x0; x < x1; x++) {
+            const i = (y * targetSize + x) * 4;
+            total++;
+            if (pixels[i + 3] > 128) {
+              sum +=
+                0.2126 * pixels[i] +
+                0.7152 * pixels[i + 1] +
+                0.0722 * pixels[i + 2];
+              hits++;
+            }
+          }
+        }
+        const cell = row * cols + col;
+        if (total && hits / total > 0.45) {
+          inside[cell] = 1;
+          tone[cell] = sum / hits / 255;
+        }
+      }
     }
 
-    const offsetX = (canvasWidth - drawWidth) / 2;
-    const offsetY = (canvasHeight - drawHeight) / 2;
+    // Stretch the tones between the 2nd and 98th percentile.
+    const sorted = Array.from(tone.filter((_, i) => inside[i])).sort(
+      (a, b) => a - b
+    );
+    if (!sorted.length) return [];
+    const low = sorted[Math.floor(sorted.length * 0.02)];
+    const high = sorted[Math.floor(sorted.length * 0.98)];
+    const range = Math.max(0.001, high - low);
+    for (let i = 0; i < tone.length; i++) {
+      tone[i] = Math.max(0, Math.min(1, (tone[i] - low) / range));
+    }
 
-    offCtx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    const imageData = offCtx.getImageData(0, 0, canvasWidth, canvasHeight);
-    const pixels = imageData.data;
+    // Local contrast: push each cell away from the average of its neighbours.
+    const radius = 3;
+    const sharp = new Float32Array(tone.length);
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const cell = row * cols + col;
+        if (!inside[cell]) continue;
+        let sum = 0;
+        let count = 0;
+        for (let dy = -radius; dy <= radius; dy++) {
+          for (let dx = -radius; dx <= radius; dx++) {
+            const r = row + dy;
+            const c = col + dx;
+            if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
+            const near = r * cols + c;
+            if (!inside[near]) continue;
+            sum += tone[near];
+            count++;
+          }
+        }
+        const lifted = tone[cell] + FRAME.detail * (tone[cell] - sum / count);
+        sharp[cell] = Math.pow(Math.max(0, Math.min(1, lifted)), FRAME.gamma);
+      }
+    }
+
+    const smooth = (edge0, edge1, value) => {
+      const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    };
 
     const rawParticles = [];
-    const isMobileSize = targetSize <= 280;
-    const fontSize = isMobileSize ? 5 : 7;
-    const colGap = fontSize * 0.7;
-    const rowGap = fontSize * 1.1;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const cell = row * cols + col;
+        if (!inside[cell]) continue;
+        const u = (col + 0.5) / cols;
+        const v = (row + 0.5) / rows;
 
-    for (let y = 0; y < canvasHeight; y += rowGap) {
-      for (let x = 0; x < canvasWidth; x += colGap) {
-        const i = (Math.floor(y) * canvasWidth + Math.floor(x)) * 4;
-        const a = pixels[i + 3];
+        // Below the chin the tones are pulled into a narrow middle band, so
+        // the clothes stay visible without competing with the face.
+        const below = smooth(FRAME.chin - 0.04, FRAME.chin + 0.08, v);
+        const value =
+          sharp[cell] * (1 - below) + (0.3 + 0.3 * sharp[cell]) * below;
 
-        if (a > 128) {
-          const r = pixels[i];
-          const g = pixels[i + 1];
-          const b = pixels[i + 2];
-          const brightness = (r + g + b) / (3 * 255);
-          const charIndex = Math.floor(brightness * (chars.length - 1));
-          
-          rawParticles.push({
-            x: Number(x.toFixed(1)),
-            y: Number(y.toFixed(1)),
-            char: chars[charIndex],
-            alpha: Number((0.4 + brightness * 0.6).toFixed(2)),
-          });
-        }
+        // Fade toward the sides and the bottom.
+        const side = smooth(0, FRAME.edge, Math.min(u, 1 - u));
+        const bottom = smooth(0, FRAME.edge, 1 - v);
+        const body = 1 - FRAME.bodyFade * smooth(FRAME.chin, 1, v);
+        const fade = side * bottom * body;
+        if (fade < 0.04) continue;
+
+        const charIndex = 1 + Math.round(value * (chars.length - 2));
+        const lift = Math.pow(value, 2);
+        rawParticles.push({
+          x: Number(((col + 0.5) * colGap).toFixed(1)),
+          y: Number(((row + 0.5) * rowGap).toFixed(1)),
+          char: chars[charIndex],
+          alpha: Number(((0.24 + 0.76 * value) * fade).toFixed(3)),
+          color: `rgb(${Math.round(98 + lift * 110)}, ${Math.round(
+            208 + lift * 30
+          )}, 255)`,
+        });
       }
     }
     return rawParticles;
   };
 
   useEffect(() => {
-    const isMobileSize = size <= 280;
-    
     // 1. Check memory cache
     if (memoryCache[size]) {
-      particlesRef.current = createParticlesFromRaw(memoryCache[size], isMobileSize);
+      particlesRef.current = createParticlesFromRaw(memoryCache[size], size);
       setDataReady(true);
       startTimeRef.current = performance.now();
       return;
@@ -129,7 +236,7 @@ const AsciiPortrait = () => {
     img.onload = () => {
       const raw = processImage(img, size);
       memoryCache[size] = raw;
-      particlesRef.current = createParticlesFromRaw(raw, isMobileSize);
+      particlesRef.current = createParticlesFromRaw(raw, size);
       setDataReady(true);
       startTimeRef.current = performance.now();
     };
@@ -163,9 +270,8 @@ const AsciiPortrait = () => {
       mouse.x += (mouseTarget.x - mouse.x) * 0.15;
       mouse.y += (mouseTarget.y - mouse.y) * 0.15;
 
-      const isMobileSize = size <= 280;
-      const fontSize = isMobileSize ? 5 : 7;
-      ctx.font = `${fontSize}px monospace`;
+      const { fontSize } = gridFor(size);
+      ctx.font = `500 ${fontSize}px "Geist Mono", ui-monospace, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -227,12 +333,11 @@ const AsciiPortrait = () => {
         p.y += p.vy;
 
         // Brighter parts of the photo lean from the accent toward white.
-        const lift = Math.max(0, Math.min(1, (p.baseAlpha - 0.4) / 0.6));
-        const r = Math.round(98 + lift * 132);
-        const g = Math.round(208 + lift * 36);
-        ctx.fillStyle = `rgba(${r}, ${g}, 255, ${Math.min(1, p.currentAlpha * 1.15)})`;
+        ctx.globalAlpha = Math.min(1, p.currentAlpha);
+        ctx.fillStyle = p.color;
         ctx.fillText(p.char, p.x, p.y);
       });
+      ctx.globalAlpha = 1;
     };
 
     const handleMouseMove = (e) => {
