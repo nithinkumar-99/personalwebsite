@@ -23,7 +23,7 @@ const CELL_COUNT     = 5;
 const INK    = "#ccd6f6";
 const SHADE  = "#8892b0";
 const DARK   = "#0a192f";
-const ACCENT = "124, 224, 255";
+const ACCENT = "100, 255, 218";
 
 function drawBlob(ctx, x, y, frame, onGround, isIdle) {
   const B  = INK;
