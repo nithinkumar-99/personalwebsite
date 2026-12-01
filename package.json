@@ -2,6 +2,9 @@
   "name": "nithin",
   "private": true,
   "version": "0.0.0",
+  "description": "Personal website for Nithin Kumar",
+  "homepage": "https://nithinkumar.com/",
+  "author": "Nithin Kumar",
   "type": "module",
   "scripts": {
     "dev": "vite",

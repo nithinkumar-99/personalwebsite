@@ -221,12 +221,22 @@ const AsciiPortrait = () => {
   };
 
   useEffect(() => {
-    // 1. Check memory cache
-    if (memoryCache[size]) {
-      particlesRef.current = createParticlesFromRaw(memoryCache[size], size);
+    let cancelled = false;
+
+    const hydrate = (raw) => {
+      if (cancelled) return;
+      particlesRef.current = createParticlesFromRaw(raw, size);
       setDataReady(true);
       startTimeRef.current = performance.now();
-      return;
+    };
+
+    // 1. Check memory cache (defer so setState is not sync in the effect body)
+    if (memoryCache[size]) {
+      const cached = memoryCache[size];
+      queueMicrotask(() => hydrate(cached));
+      return () => {
+        cancelled = true;
+      };
     }
 
     // 2. Process the image
@@ -236,9 +246,10 @@ const AsciiPortrait = () => {
     img.onload = () => {
       const raw = processImage(img, size);
       memoryCache[size] = raw;
-      particlesRef.current = createParticlesFromRaw(raw, size);
-      setDataReady(true);
-      startTimeRef.current = performance.now();
+      hydrate(raw);
+    };
+    return () => {
+      cancelled = true;
     };
   }, [size]);
 
