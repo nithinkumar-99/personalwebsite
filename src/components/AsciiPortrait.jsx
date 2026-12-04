@@ -320,24 +320,22 @@ const AsciiPortrait = () => {
         p.vx += dx * pullStrength;
         p.vy += dy * pullStrength;
 
-        if (isActive) {
-          const breathX = Math.sin(elapsed * 0.5 + p.targetY * 0.1) * 0.15;
-          const breathY = Math.cos(elapsed * 0.5 + p.targetX * 0.1) * 0.15;
-          p.vx += breathX;
-          p.vy += breathY;
-          p.vx *= 0.92;
-          p.vy *= 0.92;
-        } else {
-          // Rapidly settle when inactive
-          p.vx *= 0.85;
-          p.vy *= 0.85;
-          
-          if (particleTime > 4.0 && Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
-            p.x = p.targetX;
-            p.y = p.targetY;
-            p.vx = 0;
-            p.vy = 0;
-          }
+        // Damping only. A per-frame breath velocity held every character
+        // off its target, so the portrait rested on a warped face until
+        // that force turned off a few seconds later.
+        p.vx *= mouse.active || particleTime < 3.0 ? 0.92 : 0.85;
+        p.vy *= mouse.active || particleTime < 3.0 ? 0.92 : 0.85;
+
+        if (
+          !mouse.active &&
+          moveProgress === 1 &&
+          Math.abs(dx) < 0.5 &&
+          Math.abs(dy) < 0.5
+        ) {
+          p.x = p.targetX;
+          p.y = p.targetY;
+          p.vx = 0;
+          p.vy = 0;
         }
 
         p.x += p.vx;
