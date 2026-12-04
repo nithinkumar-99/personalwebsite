@@ -49,7 +49,6 @@ const NavBar = () => {
             {art.length > 0 && <Nav.Link href="/#art">Art</Nav.Link>}
             <Nav.Link
               href={links.resume}
-              className="resume-button"
               target="_blank"
               rel="noopener noreferrer"
             >
