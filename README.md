@@ -13,6 +13,7 @@ Live site: [nithinkumar.com](https://nithinkumar.com/)
 - [Bootstrap](https://getbootstrap.com/) / [React Bootstrap](https://react-bootstrap.github.io/)
 - [MUI](https://mui.com/) (icons and experience tabs)
 - [react-type-animation](https://react-type-animation-demo.vercel.app/) for the intro typewriter
+- [p5.js](https://p5js.org/) for the art sketches, loaded only when one nears the screen
 
 Content lives in `src/data/site.js`. The software section also pulls public GitHub repositories for [`nithinkumar-99`](https://github.com/nithinkumar-99) at runtime.
 
@@ -44,6 +45,7 @@ public/           static assets (portrait, project images, fonts, manifest)
 src/
   components/     page sections and UI
   data/site.js    links, experience, spotlight projects, art
+  sketches/       the p5.js art pieces
   styles/         section CSS
   App.jsx         routes and shell
 docs/screenshot.png
