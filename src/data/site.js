@@ -21,6 +21,14 @@ export const spotlight = [
     image: "/assets/united-trip-planner.png",
   },
   {
+    title: "all roads lead to india",
+    desc: "Every highway on the Indian mainland, redrawn as the path people actually take. Pick a city and the country gathers into a tree of routes.",
+    techStack: "JAVASCRIPT, OPENSTREETMAP, WORLDPOP",
+    link: "https://github.com/nithinkumar-99/all-roads-lead-to-india",
+    open: "https://nithinkumar-99.github.io/all-roads-lead-to-india/",
+    image: "/assets/all-roads-lead-to-india.png",
+  },
+  {
     title: "all roads lead to a hospital",
     desc: "Every road in India on OpenStreetMap, coloured by the driving time to the nearest district, sub-district or medical college hospital.",
     techStack: "OPENSTREETMAP, WORLDPOP, PYTHON, REACT",
@@ -41,6 +49,7 @@ export const spotlight = [
 // Repositories listed here are skipped in the grid, because they already
 // appear in the carousel. Use the "owner/name" form.
 export const spotlightRepos = [
+  "nithinkumar-99/all-roads-lead-to-india",
   "nithinkumar-99/all-roads-lead-to-a-hospital",
   "dg3496/united-trip-planner",
 ];

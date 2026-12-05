@@ -10,7 +10,7 @@ import { github, links, spotlight, spotlightRepos } from "../data/site";
 const isAppPath = (href) =>
   typeof href === "string" && href.startsWith("/") && !href.includes(".");
 
-const CACHE_KEY = `repos:${github}:v2`;
+const CACHE_KEY = `repos:${github}:v3`;
 
 // Reads public repositories straight from GitHub, so a repository shows up
 // here as soon as it is made public. Forks are left out.
