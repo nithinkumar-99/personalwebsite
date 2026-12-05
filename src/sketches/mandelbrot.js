@@ -181,10 +181,10 @@ export default function mandelbrot(p, side) {
     field = p.createShader(VERTEX, FRAGMENT);
 
     // A click picks the point to dive toward.
-    canvas.mouseClicked(() => {
+    canvas.mouseClicked((event) => {
       aim = nearestDetail(
-        center[0] + (p.mouseX / p.width - 0.5) * span,
-        center[1] - (p.mouseY / p.height - 0.5) * span,
+        center[0] + (event.offsetX / canvas.elt.clientWidth - 0.5) * span,
+        center[1] - (event.offsetY / canvas.elt.clientHeight - 0.5) * span,
         span
       );
       inward = true;
