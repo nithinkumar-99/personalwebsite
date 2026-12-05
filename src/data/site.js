@@ -13,6 +13,14 @@ export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
 // Projects with a screenshot. These fill the carousel.
 export const spotlight = [
   {
+    title: "united trip planner",
+    desc: "A conversational trip planner for United Airlines. Describe the trip you want and it suggests three flights, without asking for a destination first.",
+    techStack: "TYPESCRIPT, REACT, TAILWIND CSS, SUPABASE, OPENAI",
+    link: "https://github.com/nithinkumar-99/united-trip-planner",
+    open: "https://united-trip-planner.vercel.app",
+    image: "/assets/united-trip-planner.png",
+  },
+  {
     title: "all roads lead to a hospital",
     desc: "Every road in India on OpenStreetMap, coloured by the driving time to the nearest district, sub-district or medical college hospital.",
     techStack: "OPENSTREETMAP, WORLDPOP, PYTHON, REACT",
@@ -28,19 +36,12 @@ export const spotlight = [
     open: "/voices",
     image: "/assets/who-can-talk-to-ai.png",
   },
-  {
-    title: "united trip planner",
-    desc: "A conversational trip planner for United Airlines. Describe the trip you want and it suggests three flights, without asking for a destination first.",
-    techStack: "TYPESCRIPT, REACT, TAILWIND CSS, SUPABASE, OPENAI",
-    link: "https://github.com/dg3496/united-trip-planner",
-    open: "https://united-trip-planner.vercel.app",
-    image: "/assets/united-trip-planner.png",
-  },
 ];
 
 // Repositories listed here are skipped in the grid, because they already
 // appear in the carousel. Use the "owner/name" form.
 export const spotlightRepos = [
+  "nithinkumar-99/united-trip-planner",
   "nithinkumar-99/all-roads-lead-to-a-hospital",
   "dg3496/united-trip-planner",
 ];
