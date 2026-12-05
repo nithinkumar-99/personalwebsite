@@ -174,9 +174,23 @@ export default function mandelbrot(p, side) {
   let inward = true;
   let clock = 0;
 
+  // A pixel near the set costs hundreds of repeats, which a weak graphics
+  // card cannot always do in time. When frames stay slow, draw fewer pixels.
+  let density = Math.min(window.devicePixelRatio || 1, 2);
+  let slow = 0;
+  const easeOff = () => {
+    // Under 25 frames a second. Longer gaps are pauses, not slow frames.
+    if (p.deltaTime > 40 && p.deltaTime < 250) slow++;
+    else if (slow > 0) slow--;
+    if (slow < 45 || density <= 0.5) return;
+    density = Math.max(0.5, density * 0.75);
+    p.pixelDensity(density);
+    slow = 0;
+  };
+
   p.setup = () => {
     const canvas = p.createCanvas(side(), side(), p.WEBGL);
-    p.pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
+    p.pixelDensity(density);
     p.noStroke();
     field = p.createShader(VERTEX, FRAGMENT);
 
@@ -192,6 +206,7 @@ export default function mandelbrot(p, side) {
   };
 
   p.draw = () => {
+    easeOff();
     const delta = Math.min(p.deltaTime, 50) / 1000;
     clock += delta;
 
