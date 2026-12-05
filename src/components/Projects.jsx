@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/Projects.css";
 import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
 import FadeInSection from "./FadeInSection";
 import { Carousel } from "react-bootstrap";
 import ExternalLinks from "./ExternalLinks";
 import { github, links, spotlight, spotlightRepos } from "../data/site";
+
+const isAppPath = (href) =>
+  typeof href === "string" && href.startsWith("/") && !href.includes(".");
 
 const CACHE_KEY = `repos:${github}`;
 
@@ -70,26 +74,57 @@ const Projects = () => {
       </div>
       <div className="spotlight-projects-desktop">
         <Carousel interval={null} controls={many} indicators={many}>
-          {spotlight.map((project) => (
-            <Carousel.Item key={project.title}>
+          {spotlight.map((project) => {
+            const open = project.open || project.link;
+            const image = (
               <img
                 className="d-block w-100"
                 src={project.image}
                 alt={project.title}
               />
-              <Carousel.Caption>
-                <h3>{project.title}</h3>
-                <div>
-                  {project.desc}
-                  <div className="techStack">{project.techStack}</div>
-                </div>
-                <ExternalLinks
-                  githubLink={project.link}
-                  openLink={project.open}
-                />
-              </Carousel.Caption>
-            </Carousel.Item>
-          ))}
+            );
+            return (
+              <Carousel.Item key={project.title}>
+                {isAppPath(open) ? (
+                  <Link to={open} className="spotlight-image-link">
+                    {image}
+                  </Link>
+                ) : (
+                  <a
+                    href={open}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="spotlight-image-link"
+                  >
+                    {image}
+                  </a>
+                )}
+                <Carousel.Caption>
+                  <h3>
+                    {isAppPath(open) ? (
+                      <Link to={open}>{project.title}</Link>
+                    ) : (
+                      <a
+                        href={open}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {project.title}
+                      </a>
+                    )}
+                  </h3>
+                  <div>
+                    {project.desc}
+                    <div className="techStack">{project.techStack}</div>
+                  </div>
+                  <ExternalLinks
+                    githubLink={project.link}
+                    openLink={project.open}
+                  />
+                </Carousel.Caption>
+              </Carousel.Item>
+            );
+          })}
         </Carousel>
       </div>
 
@@ -107,17 +142,29 @@ const Projects = () => {
                 />
               </div>
 
-              <a
-                href={project.open || project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card-link"
-              >
-                <div className="card-title">{project.title}</div>
-                <div className="spotlight-mobile-image">
-                  <img src={project.image} alt={project.title} />
-                </div>
-              </a>
+              {isAppPath(project.open || project.link) ? (
+                <Link
+                  to={project.open || project.link}
+                  className="project-card-link"
+                >
+                  <div className="card-title">{project.title}</div>
+                  <div className="spotlight-mobile-image">
+                    <img src={project.image} alt={project.title} />
+                  </div>
+                </Link>
+              ) : (
+                <a
+                  href={project.open || project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-card-link"
+                >
+                  <div className="card-title">{project.title}</div>
+                  <div className="spotlight-mobile-image">
+                    <img src={project.image} alt={project.title} />
+                  </div>
+                </a>
+              )}
               <div className="card-desc">{project.desc}</div>
               <div className="card-tech">{project.techStack}</div>
             </div>

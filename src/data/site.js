@@ -13,6 +13,22 @@ export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
 // Projects with a screenshot. These fill the carousel.
 export const spotlight = [
   {
+    title: "all roads lead to a hospital",
+    desc: "Every road in India on OpenStreetMap, coloured by the driving time to the nearest district, sub-district or medical college hospital.",
+    techStack: "OPENSTREETMAP, WORLDPOP, PYTHON, REACT",
+    link: "https://github.com/nithinkumar-99/personalwebsite/tree/main/scripts/hospitals",
+    open: "/roads",
+    image: "/assets/all-roads-lead-to-a-hospital.png",
+  },
+  {
+    title: "who can talk to AI?",
+    desc: "A map of India's 640 districts showing whose mother tongue is on the language lists of seven speech models, counted from the 2011 Census.",
+    techStack: "CENSUS OF INDIA 2011, PYTHON, REACT, SVG",
+    link: "https://github.com/nithinkumar-99/personalwebsite/tree/main/scripts/voices",
+    open: "/voices",
+    image: "/assets/who-can-talk-to-ai.png",
+  },
+  {
     title: "united trip planner",
     desc: "A conversational trip planner for United Airlines. Describe the trip you want and it suggests three flights, without asking for a destination first.",
     techStack: "TYPESCRIPT, REACT, TAILWIND CSS, SUPABASE, OPENAI",

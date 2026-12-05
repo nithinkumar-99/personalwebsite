@@ -1,0 +1,126 @@
+.roads-map {
+  position: relative;
+  background: #070f1f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.roads-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.roads-map svg {
+  position: relative;
+}
+
+.roads-districts path {
+  fill: transparent;
+  stroke: rgba(204, 214, 246, 0.12);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.roads-dots {
+  pointer-events: none;
+}
+
+.roads-dots circle {
+  fill: var(--white);
+  stroke: #070f1f;
+  stroke-width: 0.5;
+}
+
+.roads-dots .roads-dot--small {
+  fill: var(--light-slate);
+  stroke-width: 0.3;
+}
+
+.roads-ramp {
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 3px;
+}
+
+.roads-ticks {
+  position: relative;
+  height: 24px;
+  font-size: 14px;
+}
+
+.roads-ticks span {
+  position: absolute;
+  top: 2px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.roads-ticks span:first-child {
+  transform: none;
+}
+
+.roads-ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+.roads-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--light-slate);
+  cursor: pointer;
+}
+
+.roads-toggle input {
+  width: 16px;
+  height: 16px;
+  margin-top: -3px;
+  accent-color: var(--green-bright);
+}
+
+.roads-stat--far .voices-stat-number {
+  color: #ffa556;
+}
+
+.roads-bar {
+  display: flex;
+  height: 12px;
+  margin: 10px 0 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--lightest-navy);
+}
+
+.roads-bar i {
+  display: block;
+  height: 100%;
+}
+
+.roads-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  border-radius: 2px;
+}
+
+.roads-listed {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.roads-table td {
+  color: var(--light-slate);
+}
+
+.voices-matrix.roads-table {
+  min-width: 680px;
+}
