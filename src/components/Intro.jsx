@@ -31,8 +31,7 @@ const Intro = () => {
           <div className="intro-desc">
             MBA candidate at Columbia Business School in New York. I work on
             partnerships and product for the Impact Program at ElevenLabs. Most
-            recently I built an AI trip planner for United Airlines with a team
-            of classmates.
+            recently I mapped driving time to a hospital on every road in India.
           </div>
           <div className="intro-ctas">
             <a
