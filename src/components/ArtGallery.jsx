@@ -12,7 +12,7 @@ const ArtGallery = () => {
   return (
     <div className="art-gallery-page">
       <div className="section-header">
-        <Link to="/" className="back-button">
+        <Link to="/#art" className="back-button">
           <ArrowBackRoundedIcon />
         </Link>
         <span className="section-title">/ art gallery</span>

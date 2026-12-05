@@ -20,8 +20,13 @@ function App() {
   const [gameActive, setGameActive] = useState(false);
   const [showGameInfo, setShowGameInfo] = useState(false);
 
+  // A link such as /#about loads the page before the section exists, so the
+  // browser cannot scroll to it. Do that here once the page is in place.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const id = window.location.hash.slice(1);
+    const section = id && document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
