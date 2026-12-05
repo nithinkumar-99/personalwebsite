@@ -11,7 +11,7 @@ const About = () => {
       class of 2027, and I work on Impact at
       <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York I was
       at Sarvam, MSD, Stellaris Venture Partners, and Boston Consulting Group.
-      I studied at IIT Bombay.
+      I studied at <a href="https://www.iitb.ac.in/">IIT Bombay</a>.
     </p>
   );
   const two = (
