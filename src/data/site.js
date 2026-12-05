@@ -16,8 +16,8 @@ export const spotlight = [
     title: "all roads lead to a hospital",
     desc: "Every road in India on OpenStreetMap, coloured by the driving time to the nearest district, sub-district or medical college hospital.",
     techStack: "OPENSTREETMAP, WORLDPOP, PYTHON, REACT",
-    link: "https://github.com/nithinkumar-99/personalwebsite/tree/main/scripts/hospitals",
-    open: "/roads",
+    link: "https://github.com/nithinkumar-99/all-roads-lead-to-a-hospital",
+    open: "https://nithinkumar-99.github.io/all-roads-lead-to-a-hospital/",
     image: "/assets/all-roads-lead-to-a-hospital.png",
   },
   {
@@ -40,7 +40,10 @@ export const spotlight = [
 
 // Repositories listed here are skipped in the grid, because they already
 // appear in the carousel. Use the "owner/name" form.
-export const spotlightRepos = ["dg3496/united-trip-planner"];
+export const spotlightRepos = [
+  "nithinkumar-99/all-roads-lead-to-a-hospital",
+  "dg3496/united-trip-planner",
+];
 
 // Live sketches for the "/ art" section and the /art gallery page, drawn
 // with p5.js. The code for each one is in src/sketches, under the same id.

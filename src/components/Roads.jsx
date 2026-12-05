@@ -522,7 +522,7 @@ const Roads = () => {
             <li>
               The script that builds all of this is in{" "}
               <a
-                href="https://github.com/nithinkumar-99/personalwebsite/tree/main/scripts/hospitals"
+                href="https://github.com/nithinkumar-99/all-roads-lead-to-a-hospital/tree/main/scripts/hospitals"
                 target="_blank"
                 rel="noopener noreferrer"
               >
