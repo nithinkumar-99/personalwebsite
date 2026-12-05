@@ -5,7 +5,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import "../styles/NavBar.css";
-import { art, links } from "../data/site";
+import { links } from "../data/site";
 
 const NavBar = () => {
   const [expanded, setExpanded] = useState(false);
@@ -46,7 +46,7 @@ const NavBar = () => {
             <Nav.Link href="/#about">About</Nav.Link>
             <Nav.Link href="/#experience">Experience</Nav.Link>
             <Nav.Link href="/#projects">Software</Nav.Link>
-            {art.length > 0 && <Nav.Link href="/#art">Art</Nav.Link>}
+            <Nav.Link href="/#art">Art</Nav.Link>
             <Nav.Link
               href={links.resume}
               target="_blank"

@@ -13,6 +13,30 @@
   max-width: 600px;
 }
 
+/* minmax(0, …) lets a column shrink below the pixel width p5 gives its
+   canvas, so the sketches follow the window when it narrows. */
+.sketch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sketch-title {
+  font-family: "NTR", sans-serif;
+  color: var(--lightest-slate);
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.sketch-caption,
+.sketch-note {
+  font-family: "NTR", sans-serif;
+  color: var(--slate);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
 .art-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -84,9 +108,19 @@
   font-size: 20px;
 }
 
+@media (max-width: 800px) {
+  .sketch-grid {
+    grid-template-columns: minmax(0, 440px);
+    gap: 32px;
+  }
+}
+
 @media (max-width: 768px) {
   .art-grid {
     column-count: 2;
+  }
+  .art-description {
+    margin-top: 0;
   }
   #art .section-header {
     flex-wrap: wrap;

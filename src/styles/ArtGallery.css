@@ -28,6 +28,30 @@
 }
 
 
+.sketch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.sketch-row .sketch-title {
+  margin-top: 0;
+  font-size: 30px;
+}
+
+.sketch-row .sketch-note {
+  font-size: 20px;
+}
+
+@media (max-width: 800px) {
+  .sketch-row {
+    grid-template-columns: minmax(0, 480px);
+    gap: 16px;
+  }
+}
+
 .gallery-grid {
   display: block;
   column-count: 2;

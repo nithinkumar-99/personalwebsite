@@ -26,15 +26,39 @@ export const spotlight = [
 // appear in the carousel. Use the "owner/name" form.
 export const spotlightRepos = ["dg3496/united-trip-planner"];
 
-// Art for the "/ art" section and the /art gallery page. Put the image
-// files in public/assets/art and list them here, for example:
+// Live sketches for the "/ art" section and the /art gallery page, drawn
+// with p5.js. The code for each one is in src/sketches, under the same id.
+// `caption` shows on the home page and `note` on the gallery page.
+export const sketches = [
+  {
+    id: "snowflake",
+    title: "snowflake",
+    caption: "Ice growing on a hexagonal grid. No two come out the same.",
+    note: "Each cell of a hexagonal grid holds some water and freezes once it holds enough. Water drifts between cells, so the tips reach fresh vapor first and run ahead as arms. The freezing rate changes a few times while a flake grows, which is why no two match. The model is Clifford Reiter's, from 2005.",
+  },
+  {
+    id: "mandelbrot",
+    title: "mandelbrot",
+    caption: "A dive into the edge of the Mandelbrot set.",
+    note: "Every pixel is a number c. The color is how many times z² + c can be repeated before z gets large. The count runs on the graphics card, once per pixel, every frame. Click a spot to dive there.",
+  },
+  {
+    id: "blossom",
+    title: "blossom",
+    caption: "A branch that grows and flowers differently each time.",
+    note: "One rule, repeated: a branch runs a short way, then splits into a leader and a side shoot or two, each thinner and shorter. The angles and lengths are random, and flowers open where the wood is thin.",
+  },
+];
+
+// Images for the same section, shown under the sketches. Put the files in
+// public/assets/art and list them here, for example:
 //   { src: "/assets/art/harbour.jpg", title: "harbour" }
 // The first six show on the home page and the gallery shows all of them.
-// The section and its nav links stay hidden while this list is empty.
 export const art = [];
 
 // One or two sentences shown under the art heading. Optional.
-export const artIntro = "";
+export const artIntro =
+  "Three sketches drawn live in your browser with p5.js. Click one to change it.";
 
 export const experience = {
   ElevenLabs: {

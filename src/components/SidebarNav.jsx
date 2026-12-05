@@ -4,7 +4,6 @@ import "../styles/SidebarNav.css";
 import FadeInSection from "./FadeInSection";
 
 import { useMediaQuery } from "@mui/material";
-import { art } from "../data/site";
 
 const SidebarNav = () => {
   const isMobile = useMediaQuery("(max-width: 800px)");
@@ -13,12 +12,8 @@ const SidebarNav = () => {
     <a key="2" href="/#about"><span className="nav-slash">/</span>about</a>,
     <a key="3" href="/#experience"><span className="nav-slash">/</span>experience</a>,
     <a key="4" href="/#projects"><span className="nav-slash">/</span>software</a>,
+    <a key="5" href="/#art"><span className="nav-slash">/</span>art</a>,
   ];
-  if (art.length > 0) {
-    links.push(
-      <a key="6" href="/#art"><span className="nav-slash">/</span>art</a>
-    );
-  }
 
   return (
     <div className="sidebar-nav">
