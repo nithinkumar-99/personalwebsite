@@ -16,6 +16,7 @@ import "./styles/Global.css";
 import "./styles/RobotGame.css";
 
 const Voices = lazy(() => import("./components/Voices"));
+const Roads = lazy(() => import("./components/Roads"));
 
 function App() {
   const { pathname } = useLocation();
@@ -95,6 +96,14 @@ function App() {
             element={
               <Suspense fallback={null}>
                 <Voices />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/roads"
+            element={
+              <Suspense fallback={null}>
+                <Roads />
               </Suspense>
             }
           />
