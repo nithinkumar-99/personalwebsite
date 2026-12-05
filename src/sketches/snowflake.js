@@ -9,12 +9,8 @@ const FADE_SECONDS = 1.2;
 // Milliseconds of simulation allowed per frame.
 const BUDGET = 7;
 
+// Each runs from the middle of the flake to the tips.
 const PALETTES = [
-  [
-    [246, 122, 98],
-    [216, 70, 150],
-    [116, 52, 220],
-  ],
   [
     [48, 104, 224],
     [104, 208, 246],
@@ -24,6 +20,11 @@ const PALETTES = [
     [100, 255, 218],
     [112, 176, 255],
     [232, 240, 255],
+  ],
+  [
+    [255, 209, 102],
+    [150, 236, 214],
+    [236, 246, 255],
   ],
 ];
 

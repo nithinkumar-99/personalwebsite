@@ -25,11 +25,15 @@ uniform float uShift;
 const int LIMIT = 360;
 const vec3 GROUND = vec3(0.008, 0.047, 0.106);
 
-vec3 ember(float t) {
-  vec3 coral = vec3(0.965, 0.478, 0.384);
-  vec3 magenta = vec3(0.847, 0.275, 0.588);
-  vec3 violet = vec3(0.455, 0.204, 0.863);
-  return t < 0.5 ? mix(violet, magenta, t * 2.0) : mix(magenta, coral, t * 2.0 - 1.0);
+// Mostly blues, so the large flat areas stay calm. Gold is only the peak.
+vec3 ramp(float t) {
+  vec3 deep = vec3(0.055, 0.165, 0.431);
+  vec3 blue = vec3(0.153, 0.431, 0.863);
+  vec3 mint = vec3(0.275, 0.820, 0.761);
+  vec3 gold = vec3(0.980, 0.780, 0.361);
+  if (t < 0.45) return mix(deep, blue, t / 0.45);
+  if (t < 0.8) return mix(blue, mint, (t - 0.45) / 0.35);
+  return mix(mint, gold, (t - 0.8) / 0.2);
 }
 
 // Where a band sits in the palette. It rises and falls, so neighbouring
@@ -74,7 +78,7 @@ void main() {
   float level = sqrt(smoothCount) * 2.2;
   float band = floor(level);
   float edge = smoothstep(0.0, 0.03, fract(level));
-  vec3 colour = mix(ember(tone(band - 1.0)), ember(tone(band)), edge);
+  vec3 colour = mix(ramp(tone(band - 1.0)), ramp(tone(band)), edge);
   float glow = smoothstep(1.0, 9.0, smoothCount);
   gl_FragColor = vec4(mix(GROUND, colour, glow), 1.0);
 }
