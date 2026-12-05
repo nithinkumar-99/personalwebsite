@@ -164,15 +164,19 @@ const WIDE = 3.1;
 // Below this the pixels are smaller than the shader's numbers can tell apart.
 const DEEP = 0.0006;
 const SECONDS_PER_HALVING = 1.9;
+const WHOLE_SET = [-0.6, 0];
 
-export default function mandelbrot(p, side) {
+// With `still` set there is no dive. The whole set is shown, and each click
+// jumps four times closer to the place clicked.
+export default function mandelbrot(p, side, still) {
   let field;
   let place = 0;
-  let center = [-0.6, 0];
+  let center = WHOLE_SET;
   let aim = PLACES[0];
   let span = WIDE;
   let inward = true;
   let clock = 0;
+  let stale = true;
 
   // A pixel near the set costs hundreds of repeats, which a weak graphics
   // card cannot always do in time. When frames stay slow, draw fewer pixels.
@@ -202,10 +206,35 @@ export default function mandelbrot(p, side) {
         span
       );
       inward = true;
+      if (!still) return;
+      span /= 4;
+      center = aim;
+      if (span < DEEP) {
+        span = WIDE;
+        center = WHOLE_SET;
+      }
+      stale = true;
     });
   };
 
+  p.resized = () => {
+    stale = true;
+  };
+
+  const show = () => {
+    p.shader(field);
+    field.setUniform("uCenter", center);
+    field.setUniform("uSpan", span);
+    field.setUniform("uShift", clock * 0.02);
+    p.plane(p.width, p.height);
+  };
+
   p.draw = () => {
+    if (still) {
+      if (stale) show();
+      stale = false;
+      return;
+    }
     easeOff();
     const delta = Math.min(p.deltaTime, 50) / 1000;
     clock += delta;
@@ -231,10 +260,6 @@ export default function mandelbrot(p, side) {
       center[1] + (aim[1] - center[1]) * pull,
     ];
 
-    p.shader(field);
-    field.setUniform("uCenter", center);
-    field.setUniform("uSpan", span);
-    field.setUniform("uShift", clock * 0.02);
-    p.plane(p.width, p.height);
+    show();
   };
 }

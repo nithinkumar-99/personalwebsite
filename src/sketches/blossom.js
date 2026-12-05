@@ -156,14 +156,15 @@ function plan(seed) {
   return { sticks, petals, end };
 }
 
-export default function blossom(p, side) {
+export default function blossom(p, side, still) {
   let tree = null;
   let clock = 0;
   let opened = 0;
 
   const plant = () => {
     tree = plan(freshSeed());
-    clock = 0;
+    // A still tree starts fully grown.
+    clock = still ? tree.end : 0;
     opened = 0;
     p.background(...BACKGROUND);
   };
@@ -213,7 +214,7 @@ export default function blossom(p, side) {
 
   p.draw = () => {
     clock += Math.min(p.deltaTime, 50) / 1000;
-    if (clock <= tree.end) {
+    if (still || clock <= tree.end) {
       paint();
       return;
     }

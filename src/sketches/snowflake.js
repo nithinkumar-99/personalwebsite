@@ -45,7 +45,7 @@ function weather(seed) {
   return { beta, alpha, phases };
 }
 
-export default function snowflake(p, side) {
+export default function snowflake(p, side, still) {
   const crystal = createCrystal(RADIUS);
   let flake = null;
   let palette = PALETTES[0];
@@ -91,17 +91,24 @@ export default function snowflake(p, side) {
     plant();
   };
 
+  // A still flake is not shown until it is whole.
+  const show = () => {
+    if (!still || crystal.reach >= FULL) paint();
+  };
+
   p.resized = () => {
     p.background(...BACKGROUND);
     drawn = 0;
-    paint();
+    show();
   };
 
   p.draw = () => {
     const delta = Math.min(p.deltaTime, 50) / 1000;
 
     if (crystal.reach < FULL) {
-      target = Math.min(FULL, target + (FULL / GROW_SECONDS) * delta);
+      target = still
+        ? FULL
+        : Math.min(FULL, target + (FULL / GROW_SECONDS) * delta);
       const started = performance.now();
       while (crystal.reach < target && performance.now() - started < BUDGET) {
         const at = crystal.reach / RADIUS;
@@ -111,9 +118,10 @@ export default function snowflake(p, side) {
         }
         crystal.step(flake.alpha, gamma);
       }
-      paint();
+      show();
       return;
     }
+    if (still) return;
 
     rest += delta;
     if (rest > HOLD_SECONDS + FADE_SECONDS) plant();
