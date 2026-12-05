@@ -7,6 +7,9 @@
   cursor: pointer;
 }
 
+/* p5 turns off touch gestures on every canvas it makes. These fill the width
+   of a phone, so a finger that lands on one must still scroll the page. */
 .sketch canvas {
   display: block;
+  touch-action: pan-y !important;
 }

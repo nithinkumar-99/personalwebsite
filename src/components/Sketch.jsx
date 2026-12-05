@@ -1,11 +1,32 @@
 import React, { useEffect, useRef } from "react";
 import "../styles/Sketch.css";
 
-// p5 is about a megabyte, so it is fetched only when a sketch nears the
-// screen, and only once for all of them.
+// As it loads, p5 2 asks for its error messages in the visitor's language,
+// first from ./<language>.json on this site and then from a public CDN.
+// Neither has them (processing/p5.js#9417), and those messages are turned off
+// here anyway. Answering the first request with an empty list stops both.
+// Remove this once p5 no longer makes the request.
+const withoutTranslationRequests = (load) => {
+  const real = window.fetch;
+  const patched = (input, options) =>
+    typeof input === "string" && /^\.\/[\w-]+\.json$/.test(input)
+      ? Promise.resolve(new Response("{}"))
+      : real.call(window, input, options);
+  window.fetch = patched;
+  return load().finally(() => {
+    if (window.fetch === patched) window.fetch = real;
+  });
+};
+
+// p5 is large, so it is fetched only when a sketch nears the screen, and
+// only once for all of them.
 let p5Promise;
 const loadP5 = () => {
-  if (!p5Promise) p5Promise = import("p5").then((module) => module.default);
+  if (!p5Promise) {
+    p5Promise = withoutTranslationRequests(() => import("../sketches/p5")).then(
+      (module) => module.default
+    );
+  }
   return p5Promise;
 };
 
