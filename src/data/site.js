@@ -13,6 +13,14 @@ export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
 // Projects with a screenshot. These fill the carousel.
 export const spotlight = [
   {
+    title: "who can talk to AI?",
+    desc: "A map of India's 640 districts showing whose mother tongue is on the language lists of seven speech models, counted from the 2011 Census.",
+    techStack: "CENSUS OF INDIA 2011, PYTHON, REACT, SVG",
+    link: "https://github.com/nithinkumar-99/personalwebsite/tree/main/scripts/voices",
+    open: "/voices",
+    image: "/assets/who-can-talk-to-ai.png",
+  },
+  {
     title: "united trip planner",
     desc: "A conversational trip planner for United Airlines. Describe the trip you want and it suggests three flights, without asking for a destination first.",
     techStack: "TYPESCRIPT, REACT, TAILWIND CSS, SUPABASE, OPENAI",

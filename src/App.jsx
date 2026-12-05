@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import Intro from "./components/Intro";
 import Experience from "./components/Experience";
 import About from "./components/About";
@@ -14,6 +14,8 @@ import { useEffect } from "react";
 import "./App.css";
 import "./styles/Global.css";
 import "./styles/RobotGame.css";
+
+const Voices = lazy(() => import("./components/Voices"));
 
 function App() {
   const { pathname } = useLocation();
@@ -93,6 +95,14 @@ function App() {
             }
           />
           <Route path="/art" element={<ArtGallery />} />
+          <Route
+            path="/voices"
+            element={
+              <Suspense fallback={null}>
+                <Voices />
+              </Suspense>
+            }
+          />
         </Routes>
       </div>
     </div>

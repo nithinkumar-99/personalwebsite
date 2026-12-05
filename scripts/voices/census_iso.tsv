@@ -1,0 +1,193 @@
+# Census 2011 mother tongue code -> ISO 639-3 codes that name the same tongue.
+# Every mother tongue with 100,000 or more speakers is here. A blank third
+# column means no ISO code clearly names that tongue, so no model list can
+# match it. Smaller tongues are here only where the Census name matches an ISO
+# 639-3 language name and the match was checked. Tongues missing from this
+# file count as being on no model's list. Where a model list uses a macrolanguage code
+# (Odia "ori", Nepali "nep", Konkani "kok") the individual codes are listed too.
+# code	census name	iso codes
+006240	Hindi	hin
+002007	Bengali	ben
+013071	Marathi	mar
+021046	Telugu	tel
+020027	Tamil	tam
+005018	Gujarati	guj
+022015	Urdu	urd
+006102	Bhojpuri	bho
+007016	Kannada	kan
+011016	Malayalam	mal
+015043	Odia	ory,ori
+016038	Punjabi	pan
+006489	Rajasthani	raj
+006142	Chhattisgarhi	hne
+001002	Assamese	asm
+010008	Maithili	mai
+006376	Magadhi/Magahi	mag
+006235	Haryanvi	bgc
+006320	Khortha/Khotta	
+006400	Marwari	mwr,rwr
+018040	Santali	sat
+008005	Kashmiri	kas
+006125	Bundeli/Bundel khandi	bns
+006391	Malvi	mup
+006503	Sadan/Sadri	sck
+006408	Mewari	mtr
+006030	Awadhi	awa
+030078	Wagdi	wbr
+006353	Lamani/Lambadi	lmn
+006439	Pahari	
+030007	Bhili/Bhilodi	bhb
+006232	Hara/Harauti	hoj
+014011	Nepali	npi,nep
+044007	Gondi	gon,gno,wsg,esg
+006042	Bagheli/Baghel Khandi	bfy
+015058	Sambalpuri	spv
+004001	Dogri	dgo,doi
+006195	Garhwali	gbm
+006432	Nimadi	noe
+006548	Surjapuri	sjp
+009011	Konkani	kok,gom,knn
+006340	Kumauni	kfy
+072024	Kurukh/Oraon	kru
+117009	Tulu	tcy
+012003	Manipuri	mni
+006547	Surgujia	sgj
+019014	Sindhi	snd
+016002	Bagri	bgq
+053002	Ahirani	ahr
+006066	Banjari	lmn
+006123	Brajbhasha	bra
+006173	Dhundhari	dhd
+003001	Bodo/Boro	brx
+048004	Ho	hoc
+006207	Gojri/Gujjari/Gujar	gju
+092005	Mundari	unr
+043005	Garo	grt
+006291	Kangri	xnr
+055007	Khasi	kha
+019008	Kachchhi	kfr
+030003	Barel	bpx,bfb,bgd
+070001	Kui	uki,dwk
+116007	Kokbarak	trp
+006409	Mewati	wtm
+082005	Lushai/Mizo	lus
+045001	Halabi	hlb
+006420	Nagpuria	sck
+030006	Bhilali	bhi
+067001	Korku	kfq
+087003	Miri/Mishing	mrg
+006394	Mandeali	mjl
+052002	Karbi/Mikir	mjw
+002044	Rajbangsi	rkt,rjs
+091009	Munda	unx
+030035	Kokna/Kokni/Kukna	kex
+106004	Savara	srb
+069002	Koya	kff
+030075	Varli	vav
+018010	Karmali	
+015006	Bhatri	bgw
+006466	Pawari/Powari	pwr
+055012	Pnar/Synteng	pbv
+030068	Pawri	bfb
+006345	Kurmali Thar	kyw
+016006	Bilaspuri Kahluri	kfs
+054005	Kharia	khr
+094007	Nissi/Dafla	njz
+040001	English	eng
+005057	Saurashtra/Saurashtri	saz
+006451	Panch Pargania	tdb
+066001	Konyak	nbe
+006045	Bagri Rajasthani	bgq
+006535	Sondwari	
+002011	Chakma	ccp
+015014	Desia	dso
+114015	Thado	tcz
+060002	Kisan	xis
+021048	Vadari	wbq
+006336	Kulvi	kfx
+112008	Tangkhul	nmf
+030076	Vasava	vas
+006096	Bharmauri/Gaddi	gbk
+081001	Lotha	njh
+006541	Sugali	lmn
+010013	Thati	
+015051	Proja (Ori)	
+083002	Pahariya	mjt,kmj
+053004	Dangi	
+084003	Paola	pmx
+102002	Rabha	rah
+006358	Lodhi	lbm
+030020	Gamti/Gavit	gbl
+006265	Jaunpuri/Jaunsari	jns
+007002	Badaga	bfq
+039002	Dimasa	dis
+063001	Kolami	kfb,nit
+006133	Chambeali/Chamrali	cdh
+008018	Siraji	
+031001	Bhotia	
+027001	Ao	njo
+058001	Khond/Kondh	
+030011	Chodhari	cdi
+023003	Adi	adi
+006530	Sirmauri	srx
+031011	Bauti	
+047001	Hmar	hmr
+006086	Bhadrawahi	bhd
+030049	Mawchi	mke
+084001	Mao	nbi
+037003	Kodava	kfa
+035001	Chakru/Chokri	nri
+115008	Tibetan	bod
+059003	Kinnauri	kfk
+096002	Paite	pck
+105004	Sangtam	nsa
+006149	Churahi	cdj
+002015	Haijong/Hajong	haj
+051005	Rongmei	nbu
+036001	Chang	nbc
+094008	Tagin	tgj
+119001	Wancho	nnp
+020029	Yerukala/Yerukula	yeu
+053005	Gujari	gju
+028001	Arabic/Arbi	ara
+100001	Phom	nph
+030015	Dhodia	dho
+078001	Lepcha	lep
+062003	Koda/Kora	cdz
+094001	Apatani	apt
+058006	Kuvi	kxv
+118002	Vaiphei	vap
+026002	Angami	njm
+076002	Mara	mrh
+080002	Limbu	lif
+056003	Khezha	nkh
+061002	Koch	kdq
+085001	Maram	nma
+038001	Deori	der
+109005	Shina	scl
+050001	Juang	jun
+095003	Nocte	njb
+123001	Zou	zom
+020009	Kaikadi	kep
+086001	Maring	nng
+065003	Konda	kfc
+017002	Sanskrit	san
+025001	Anal	anm
+006454	Pangwali	pgg
+042001	Gangte	gnb
+005052	Pattani	lae
+108001	Sherpa	xsr
+003003	Kachari	xac
+044017	Maria/ Muria	mrr
+064001	Kom	kmm
+073003	Ladakhi	lbj
+029002	Balti	bft
+020006	Irula/Irular Mozhi	iru
+055009	Lyngngam	lyg
+115011	Purkhi	prx
+033003	Bishnupriya Manipuri/Manipuri Bishnupriya	bpy
+116011	Reang	ria
+077001	Lalung	lax
+116014	Tripuri	trp
+024001	Afghani/Kabuli/Pashto	pus,pbu,pbt
+111001	Tamang	taj
