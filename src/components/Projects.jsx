@@ -10,7 +10,7 @@ import { github, links, spotlight, spotlightRepos } from "../data/site";
 const isAppPath = (href) =>
   typeof href === "string" && href.startsWith("/") && !href.includes(".");
 
-const CACHE_KEY = `repos:${github}`;
+const CACHE_KEY = `repos:${github}:v2`;
 
 // Reads public repositories straight from GitHub, so a repository shows up
 // here as soon as it is made public. Forks are left out.
@@ -36,9 +36,16 @@ function useGithubRepos() {
           .filter((repo) => !repo.fork && !repo.archived)
           .filter((repo) => !skip.includes(repo.full_name.toLowerCase()))
           .sort((a, b) => {
-            // Keep this site first in the cards; then newest push.
-            if (a.name === "personalwebsite") return -1;
-            if (b.name === "personalwebsite") return 1;
+            // Fixed front of the grid, then newest push.
+            const rank = (name) =>
+              name === "personalwebsite"
+                ? 0
+                : name === "united-trip-planner"
+                  ? 1
+                  : 2;
+            const ra = rank(a.name);
+            const rb = rank(b.name);
+            if (ra !== rb) return ra - rb;
             return (
               new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
             );

@@ -41,7 +41,6 @@ export const spotlight = [
 // Repositories listed here are skipped in the grid, because they already
 // appear in the carousel. Use the "owner/name" form.
 export const spotlightRepos = [
-  "nithinkumar-99/united-trip-planner",
   "nithinkumar-99/all-roads-lead-to-a-hospital",
   "dg3496/united-trip-planner",
 ];
