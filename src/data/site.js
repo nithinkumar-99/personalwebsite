@@ -8,8 +8,6 @@ export const links = {
   resume: "/Nithin_Kumar_Resume.pdf",
 };
 
-export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
-
 // Projects with a screenshot. These fill the carousel.
 export const spotlight = [
   {

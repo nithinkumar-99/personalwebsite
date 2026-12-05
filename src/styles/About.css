@@ -4,31 +4,8 @@
   max-width: 1000px;
 }
 
-.about-description ul {
-  padding-top: 20px;
-  list-style-type: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(140px, 1fr));
-}
-
-@media only screen and (max-width: 480px) {
-  .about-description ul {
-    grid-template-columns: 1fr;
-  }
-}
-
-.about-description li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 18px;
-  color: var(--slate);
-}
-
-.about-description li::before {
-  content: "▹    ";
-  color: var(--green-bright);
-  position: absolute;
-  left: 0;
+.about-description p + p {
+  margin-top: 16px;
 }
 
 .about-content {
@@ -41,7 +18,7 @@
   color: var(--slate);
   max-width: 600px;
   font-size: 22px;
-  text-align: justify;
+  text-align: left;
   margin: 0;
 }
 
@@ -83,7 +60,7 @@
 
   .about-description {
     font-size: 18px;
-    text-align: justify;
+    text-align: left;
   }
 
   .about-description a,
