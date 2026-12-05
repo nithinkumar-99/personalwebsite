@@ -1,0 +1,88 @@
+import React, { useEffect, useRef } from "react";
+import "../styles/Sketch.css";
+
+// p5 is about a megabyte, so it is fetched only when a sketch nears the
+// screen, and only once for all of them.
+let p5Promise;
+const loadP5 = () => {
+  if (!p5Promise) p5Promise = import("p5").then((module) => module.default);
+  return p5Promise;
+};
+
+// Hosts one p5 sketch in a square box. `sketch(p, side)` sets p.setup and
+// p.draw, and may set p.resized to redraw after the canvas changes size.
+// `side()` is the current width of the box in CSS pixels. The sketch only
+// loops while it is on screen.
+const Sketch = ({ sketch, label }) => {
+  const hostRef = useRef(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return undefined;
+
+    let instance = null;
+    let ready = false;
+    let loading = false;
+    let cancelled = false;
+    let onScreen = false;
+
+    const side = () => Math.max(1, Math.round(host.clientWidth));
+
+    const sync = () => {
+      if (!ready) return;
+      if (onScreen && !document.hidden) instance.loop();
+      else instance.noLoop();
+    };
+
+    const fit = () => {
+      if (!ready || instance.width === side()) return;
+      instance.resizeCanvas(side(), side());
+      instance.resized?.();
+    };
+
+    const start = async () => {
+      if (loading) return;
+      loading = true;
+      const P5 = await loadP5();
+      if (cancelled) return;
+      P5.disableFriendlyErrors = true;
+      new P5((p) => {
+        // p5 can run setup before the constructor returns.
+        instance = p;
+        sketch(p, side);
+        const setup = p.setup;
+        p.setup = () => {
+          setup();
+          ready = true;
+          fit();
+          sync();
+        };
+      }, host);
+    };
+
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen) start();
+        sync();
+      },
+      { rootMargin: "200px" }
+    );
+    watcher.observe(host);
+    const resizer = new ResizeObserver(fit);
+    resizer.observe(host);
+    document.addEventListener("visibilitychange", sync);
+
+    return () => {
+      cancelled = true;
+      watcher.disconnect();
+      resizer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      instance?.remove();
+    };
+  }, [sketch]);
+
+  return <div ref={hostRef} className="sketch" role="img" aria-label={label} />;
+};
+
+export default Sketch;
