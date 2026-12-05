@@ -33,20 +33,20 @@ export const sketches = [
   {
     id: "snowflake",
     title: "snowflake",
-    caption: "Ice growing on a hexagonal grid. No two come out the same.",
-    note: "Each cell of a hexagonal grid holds some water and freezes once it holds enough. Water drifts between cells, so the tips reach fresh vapor first and run ahead as arms. The freezing rate changes a few times while a flake grows, which is why no two match. The model is Clifford Reiter's, from 2005.",
+    caption: "I've always loved snowflakes. This one grows on a hex grid.",
+    note: "Clifford Reiter's 2005 crystal model. Each cell holds a bit of water and freezes past a threshold; vapor diffuses, so the tips pull ahead into arms. I nudge the freezing rate as it grows, so every click is a different flake.",
   },
   {
     id: "mandelbrot",
     title: "mandelbrot",
-    caption: "A dive into the edge of the Mandelbrot set.",
-    note: "Every pixel is a number c. The color is how many times z² + c can be repeated before z gets large. The count runs on the graphics card, once per pixel, every frame. Click a spot to dive there.",
+    caption: "The Mandelbrot set, forever into the edge. Click to dive.",
+    note: "z² + c on a fragment shader, one color per pixel per frame. Click anywhere to dive. If you hit empty space I walk you to the nearest interesting edge, otherwise it's just black.",
   },
   {
     id: "blossom",
     title: "blossom",
-    caption: "A branch that grows and flowers differently each time.",
-    note: "One rule, repeated: a branch runs a short way, then splits into a leader and a side shoot or two, each thinner and shorter. The angles and lengths are random, and flowers open where the wood is thin.",
+    caption: "A recursive tree. Click for another one.",
+    note: "Same idea as the old Processing tree demos: a branch runs a short way, then splits into a leader and a side shoot or two, thinner each time. Flowers show up where the wood gets thin.",
   },
 ];
 
@@ -58,7 +58,7 @@ export const art = [];
 
 // One or two sentences shown under the art heading. Optional.
 export const artIntro =
-  "Three sketches drawn live in your browser with p5.js. Click one to change it.";
+  "A few p5.js sketches I've been playing with. Click one to remake it.";
 
 export const experience = {
   ElevenLabs: {
