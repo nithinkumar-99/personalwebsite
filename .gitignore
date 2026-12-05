@@ -30,3 +30,4 @@ dist-ssr
 
 # Downloaded source data for scripts/*/build.py
 scripts/**/.cache
+__pycache__/
