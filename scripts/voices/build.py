@@ -44,6 +44,12 @@ CATALOG = "https://censusindia.gov.in/nada/index.php/catalog/{}"
 CATALOG_IDS = range(10192, 10229)
 SHP = "https://raw.githubusercontent.com/datameet/maps/master/Districts/Census_2011/2011_Dist.{}"
 # Lambert conformal conic with the parameters of India's national grid (EPSG:7755).
+# The boundary file misspells three names.
+STATE_SPELLING = {
+    "Dadara & Nagar Havelli": "Dadra & Nagar Haveli",
+    "Arunanchal Pradesh": "Arunachal Pradesh",
+    "Andaman & Nicobar Island": "Andaman & Nicobar Islands",
+}
 PROJ = "+proj=lcc +lat_1=12.472955 +lat_2=35.172806 +lat_0=24 +lon_0=80 +datum=WGS84"
 MAP_WIDTH = 1000
 
@@ -339,7 +345,8 @@ def build_shapes():
         d = geometry_path(f["geometry"], tx)
         out.append({"id": code, "d": d})
         if code:
-            shapes[code] = {"name": p["DISTRICT"], "state": p["ST_NM"]}
+            state = STATE_SPELLING.get(p["ST_NM"], p["ST_NM"])
+            shapes[code] = {"name": p["DISTRICT"], "state": state}
     # mapshaper writes lines with no attributes as a bare GeometryCollection.
     border_geoms = lines.get("geometries") or [f["geometry"] for f in lines.get("features", [])]
     borders = "".join(geometry_path(g, tx) for g in border_geoms if g)
