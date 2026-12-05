@@ -35,7 +35,14 @@ function useGithubRepos() {
         const next = data
           .filter((repo) => !repo.fork && !repo.archived)
           .filter((repo) => !skip.includes(repo.full_name.toLowerCase()))
-          .sort((a, b) => b.stargazers_count - a.stargazers_count)
+          .sort((a, b) => {
+            // Keep this site first in the cards; then newest push.
+            if (a.name === "personalwebsite") return -1;
+            if (b.name === "personalwebsite") return 1;
+            return (
+              new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
+            );
+          })
           .map((repo) => ({
             name: repo.name,
             desc: repo.description || "",
