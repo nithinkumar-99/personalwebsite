@@ -28,7 +28,7 @@ const PALETTES = [
   ],
 ];
 
-// The conditions one flake grows in. The vapour level and diffusion rate
+// The conditions one flake grows in. The vapor level and diffusion rate
 // are fixed for a flake. The freezing rate changes a few times on the way
 // out, which is what gives each flake its own sequence of plates and arms.
 function weather(seed) {
@@ -76,7 +76,7 @@ export default function snowflake(p, side) {
       const q = (cell % crystal.width) - RADIUS;
       const r = Math.floor(cell / crystal.width) - RADIUS;
       // Most cells freeze late, filling in behind the tips. Squaring the
-      // position gives the early colours a fair share of the flake.
+      // position gives the early colors a fair share of the flake.
       const when = crystal.reachWhen[drawn] / FULL;
       p.fill(...gradient(palette, when * when));
       p.circle(half + r * 0.8660254 * scale, half + (q + r / 2) * scale, size);

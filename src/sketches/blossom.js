@@ -61,7 +61,7 @@ function plan(seed) {
         x: x + Math.cos(turn) * away,
         y: y + Math.sin(turn) * away,
         size: between(0.7, 1.15) * size,
-        colour: shades[shade],
+        color: shades[shade],
         at: at + between(0.25, 1.6),
       });
     }
@@ -191,7 +191,7 @@ export default function blossom(p, side) {
     p.noStroke();
     while (opened < tree.petals.length && tree.petals[opened].at <= clock) {
       const f = tree.petals[opened++];
-      p.fill(...f.colour, 190);
+      p.fill(...f.color, 190);
       p.circle(f.x * unit, f.y * unit, f.size * 2 * unit);
     }
   };

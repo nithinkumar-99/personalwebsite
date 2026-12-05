@@ -1,6 +1,6 @@
 // A slow dive into the boundary of the Mandelbrot set, drawn by a fragment
 // shader. For each pixel the shader counts how many times z = z*z + c can
-// repeat before z leaves a circle of radius 8, and colours by that count.
+// repeat before z leaves a circle of radius 8, and colors by that count.
 
 const VERTEX = `
 precision highp float;
@@ -18,7 +18,7 @@ void main() {
 const FRAGMENT = `
 precision highp float;
 varying vec2 vPlace;
-uniform vec2 uCentre;
+uniform vec2 uCenter;
 uniform float uSpan;
 uniform float uShift;
 
@@ -36,14 +36,14 @@ vec3 ramp(float t) {
   return mix(mint, gold, (t - 0.8) / 0.2);
 }
 
-// Where a band sits in the palette. It rises and falls, so neighbouring
-// bands are always close in colour, and uShift cycles the whole set.
+// Where a band sits in the palette. It rises and falls, so neighboring
+// bands are always close in color, and uShift cycles the whole set.
 float tone(float band) {
   return abs(fract(band * 0.11 + uShift) * 2.0 - 1.0);
 }
 
 void main() {
-  vec2 c = uCentre + (vPlace - 0.5) * vec2(uSpan, -uSpan);
+  vec2 c = uCenter + (vPlace - 0.5) * vec2(uSpan, -uSpan);
 
   // Points in the main heart shape and the disc beside it never escape,
   // so there is no need to count for them.
@@ -73,14 +73,14 @@ void main() {
   // A fractional count, so a band edge can sit between two whole counts.
   float smoothCount = count + 1.0 - log2(0.5 * log2(dot(z, z)));
 
-  // Flat bands of colour, like contour lines. The square root keeps the
+  // Flat bands of color, like contour lines. The square root keeps the
   // bands a readable width both far out and deep in, where counts are high.
   float level = sqrt(smoothCount) * 2.2;
   float band = floor(level);
   float edge = smoothstep(0.0, 0.03, fract(level));
-  vec3 colour = mix(ramp(tone(band - 1.0)), ramp(tone(band)), edge);
+  vec3 color = mix(ramp(tone(band - 1.0)), ramp(tone(band)), edge);
   float glow = smoothstep(1.0, 9.0, smoothCount);
-  gl_FragColor = vec4(mix(GROUND, colour, glow), 1.0);
+  gl_FragColor = vec4(mix(GROUND, color, glow), 1.0);
 }
 `;
 
@@ -168,7 +168,7 @@ const SECONDS_PER_HALVING = 1.9;
 export default function mandelbrot(p, side) {
   let field;
   let place = 0;
-  let centre = [-0.6, 0];
+  let center = [-0.6, 0];
   let aim = PLACES[0];
   let span = WIDE;
   let inward = true;
@@ -183,8 +183,8 @@ export default function mandelbrot(p, side) {
     // A click picks the point to dive toward.
     canvas.mouseClicked(() => {
       aim = nearestDetail(
-        centre[0] + (p.mouseX / p.width - 0.5) * span,
-        centre[1] - (p.mouseY / p.height - 0.5) * span,
+        center[0] + (p.mouseX / p.width - 0.5) * span,
+        center[1] - (p.mouseY / p.height - 0.5) * span,
         span
       );
       inward = true;
@@ -209,15 +209,15 @@ export default function mandelbrot(p, side) {
     }
 
     // The view slides toward the aim faster than it zooms, so the aim is
-    // centred well before it matters.
+    // centered well before it matters.
     const pull = 1 - Math.exp(-delta * 2.5);
-    centre = [
-      centre[0] + (aim[0] - centre[0]) * pull,
-      centre[1] + (aim[1] - centre[1]) * pull,
+    center = [
+      center[0] + (aim[0] - center[0]) * pull,
+      center[1] + (aim[1] - center[1]) * pull,
     ];
 
     p.shader(field);
-    field.setUniform("uCentre", centre);
+    field.setUniform("uCenter", center);
     field.setUniform("uSpan", span);
     field.setUniform("uShift", clock * 0.02);
     p.plane(p.width, p.height);

@@ -1,19 +1,19 @@
 // Snow crystal growth after Reiter's cellular model (C. Reiter, 2005).
 //
 // Every cell of a hexagonal grid holds an amount of water. A cell is ice
-// once it holds 1 or more. Ice cells and their neighbours are "receptive":
+// once it holds 1 or more. Ice cells and their neighbors are "receptive":
 // they keep the water they have and gain `gamma` each step. Water in every
-// other cell diffuses to its six neighbours at rate `alpha`. The rim of the
-// grid is held at the background vapour level `beta`.
+// other cell diffuses to its six neighbors at rate `alpha`. The rim of the
+// grid is held at the background vapor level `beta`.
 //
 // Cells are stored in axial coordinates (q, r) in one flat array, so the
-// six neighbours of a cell are fixed index offsets.
+// six neighbors of a cell are fixed index offsets.
 export function createCrystal(radius) {
   const width = 2 * radius + 1;
   const count = width * width;
   let water = new Float32Array(count);
   let next = new Float32Array(count);
-  const vapour = new Float32Array(count);
+  const vapor = new Float32Array(count);
   const ice = new Uint8Array(count);
   const receptive = new Uint8Array(count);
   const distance = new Uint16Array(count);
@@ -31,7 +31,7 @@ export function createCrystal(radius) {
   }
   const cells = Int32Array.from(inside);
   const frozen = new Int32Array(cells.length);
-  const centre = radius + radius * width;
+  const center = radius + radius * width;
   const offsets = [1, -1, width, -width, 1 - width, width - 1];
 
   const crystal = {
@@ -48,20 +48,20 @@ export function createCrystal(radius) {
     reset(beta) {
       water.fill(0);
       next.fill(0);
-      vapour.fill(0);
+      vapor.fill(0);
       ice.fill(0);
       receptive.fill(0);
       for (let j = 0; j < cells.length; j++) water[cells[j]] = beta;
       for (let j = 0; j < rim.length; j++) {
         water[rim[j]] = beta;
         next[rim[j]] = beta;
-        vapour[rim[j]] = beta;
+        vapor[rim[j]] = beta;
       }
-      water[centre] = 1;
-      ice[centre] = 1;
-      receptive[centre] = 1;
-      for (const o of offsets) receptive[centre + o] = 1;
-      crystal.order[0] = centre;
+      water[center] = 1;
+      ice[center] = 1;
+      receptive[center] = 1;
+      for (const o of offsets) receptive[center + o] = 1;
+      crystal.order[0] = center;
       crystal.reachWhen[0] = 0;
       crystal.count = 1;
       crystal.reach = 0;
@@ -74,19 +74,19 @@ export function createCrystal(radius) {
       const total = cells.length;
       for (let j = 0; j < total; j++) {
         const i = cells[j];
-        vapour[i] = receptive[i] ? 0 : water[i];
+        vapor[i] = receptive[i] ? 0 : water[i];
       }
       let made = 0;
       for (let j = 0; j < total; j++) {
         const i = cells[j];
         const around =
-          vapour[i + 1] +
-          vapour[i - 1] +
-          vapour[i + w] +
-          vapour[i - w] +
-          vapour[i + 1 - w] +
-          vapour[i + w - 1];
-        const own = vapour[i];
+          vapor[i + 1] +
+          vapor[i - 1] +
+          vapor[i + w] +
+          vapor[i - w] +
+          vapor[i + 1 - w] +
+          vapor[i + w - 1];
+        const own = vapor[i];
         let value = own + k * (around - 6 * own);
         if (receptive[i]) {
           value += water[i] + gamma;
