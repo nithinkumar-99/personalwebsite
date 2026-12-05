@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../styles/Sketch.css";
 
 // As it loads, p5 2 asks for its error messages in the visitor's language,
@@ -19,23 +19,31 @@ const withoutTranslationRequests = (load) => {
 };
 
 // p5 is large, so it is fetched only when a sketch nears the screen, and
-// only once for all of them.
+// only once for all of them. A failed download is forgotten, so the next
+// sketch to near the screen tries again.
 let p5Promise;
 const loadP5 = () => {
   if (!p5Promise) {
     p5Promise = withoutTranslationRequests(() => import("../sketches/p5")).then(
-      (module) => module.default
+      (module) => module.default,
+      (error) => {
+        p5Promise = undefined;
+        throw error;
+      }
     );
   }
   return p5Promise;
 };
 
-// Hosts one p5 sketch in a square box. `sketch(p, side)` sets p.setup and
-// p.draw, and may set p.resized to redraw after the canvas changes size.
-// `side()` is the current width of the box in CSS pixels. The sketch only
-// loops while it is on screen.
+// Hosts one p5 sketch in a square box. `sketch(p, side, still)` sets p.setup
+// and p.draw, and may set p.resized to redraw after the canvas changes size.
+// `side()` is the current width of the box in CSS pixels. `still` is true for
+// a visitor who has asked their device for less motion: the sketch should
+// then show a finished picture rather than animate. The sketch only loops
+// while it is on screen.
 const Sketch = ({ sketch, label }) => {
   const hostRef = useRef(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -48,6 +56,7 @@ const Sketch = ({ sketch, label }) => {
     let onScreen = false;
 
     const side = () => Math.max(1, Math.round(host.clientWidth));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const sync = () => {
       if (!ready) return;
@@ -64,16 +73,33 @@ const Sketch = ({ sketch, label }) => {
     const start = async () => {
       if (loading) return;
       loading = true;
-      const P5 = await loadP5();
+      let P5;
+      try {
+        P5 = await loadP5();
+      } catch {
+        // The browser has already reported the failed download. Leave the
+        // box empty and try again the next time it nears the screen.
+        loading = false;
+        return;
+      }
       if (cancelled) return;
       P5.disableFriendlyErrors = true;
       new P5((p) => {
-        // p5 can run setup before the constructor returns.
         instance = p;
-        sketch(p, side);
+        sketch(p, side, still);
         const setup = p.setup;
         p.setup = () => {
-          setup();
+          try {
+            setup();
+          } catch (error) {
+            // Most often a browser with WebGL turned off. p5 goes on to
+            // call draw once setup returns, so leave it nothing to run.
+            console.error(error);
+            p.draw = () => {};
+            p.noLoop();
+            setFailed(true);
+            return;
+          }
           ready = true;
           fit();
           sync();
@@ -103,7 +129,20 @@ const Sketch = ({ sketch, label }) => {
     };
   }, [sketch]);
 
-  return <div ref={hostRef} className="sketch" role="img" aria-label={label} />;
+  return (
+    <div
+      className="sketch"
+      role={failed ? undefined : "img"}
+      aria-label={failed ? undefined : label}
+    >
+      <div ref={hostRef} className="sketch-stage" />
+      {failed && (
+        <p className="sketch-failed">
+          This sketch could not start in this browser.
+        </p>
+      )}
+    </div>
+  );
 };
 
 export default Sketch;
