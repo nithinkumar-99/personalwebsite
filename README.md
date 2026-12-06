@@ -36,12 +36,14 @@ npm run lint    # ESLint
 
 ## Deploy
 
-The site is set up for [Vercel](https://vercel.com/). `vercel.json` rewrites all routes to `index.html` so client-side routing works. The canonical URL in `index.html` is `https://nithinkumar.com/`.
+The site is set up for [Vercel](https://vercel.com/). `vercel.json` rewrites the app's routes (`/art`, `/voices`, `/roads`) to `index.html` so client-side routing works. Any other path gets `404.html`, a copy of `index.html` made by `npm run build`, so it is served with a 404 status and shows the not-found page. **When you add a route, add it to `vercel.json` and `public/sitemap.xml` too.**
+
+The site is served from `https://www.nithinkumar.com/` (the bare domain redirects there), so that is the canonical URL in `index.html` and `siteUrl` in `src/data/site.js`. The link preview image is `public/og-image.jpg`.
 
 ## Layout
 
 ```
-public/           static assets (portrait, project images, fonts, manifest)
+public/           static assets (portrait, project images, manifest, sitemap)
 src/
   components/     page sections and UI
   data/site.js    links, experience, spotlight projects, art

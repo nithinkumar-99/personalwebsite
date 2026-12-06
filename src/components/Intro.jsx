@@ -14,7 +14,7 @@ const Intro = () => {
         <AsciiPortrait />
       </div>
       <div className="intro-block">
-        <div className="intro-title">
+        <h1 className="intro-title" aria-label="Hi, Nithin here.">
           {"hi, "}
           <span className="intro-name">
             <TypeAnimation
@@ -25,8 +25,8 @@ const Intro = () => {
             />
           </span>
           {" here."}
-          <span className="intro-cursor">|</span>
-        </div>
+          <span className="intro-cursor" aria-hidden="true">|</span>
+        </h1>
         <FadeInSection>
           <div className="intro-desc">
             MBA candidate at Columbia Business School in New York. I work on

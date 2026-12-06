@@ -8,7 +8,8 @@ import OpenInBrowserIcon from "@mui/icons-material/OpenInBrowser";
 const isAppPath = (href) =>
   typeof href === "string" && href.startsWith("/") && !href.includes(".");
 
-const ExternalLinks = ({ githubLink, openLink }) => {
+const ExternalLinks = ({ githubLink, openLink, name }) => {
+  const suffix = name ? ` for ${name}` : "";
   const openIcon = (
     <OpenInBrowserIcon
       sx={{
@@ -24,6 +25,7 @@ const ExternalLinks = ({ githubLink, openLink }) => {
         <a
           className="github-icon"
           href={githubLink}
+          aria-label={`Source code on GitHub${suffix}`}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -37,13 +39,18 @@ const ExternalLinks = ({ githubLink, openLink }) => {
       )}
       {openLink &&
         (isAppPath(openLink) ? (
-          <Link className="open-icon" to={openLink}>
+          <Link
+            className="open-icon"
+            to={openLink}
+            aria-label={`Open${name ? ` ${name}` : ""}`}
+          >
             {openIcon}
           </Link>
         ) : (
           <a
             className="open-icon"
             href={openLink}
+            aria-label={`Open${name ? ` ${name}` : ""} in a new tab`}
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -10,7 +10,7 @@ import { github, links, spotlight, spotlightRepos } from "../data/site";
 const isAppPath = (href) =>
   typeof href === "string" && href.startsWith("/") && !href.includes(".");
 
-const CACHE_KEY = `repos:${github}:v3`;
+const CACHE_KEY = `repos:${github}:v4`;
 
 // Reads public repositories straight from GitHub, so a repository shows up
 // here as soon as it is made public. Forks are left out.
@@ -55,7 +55,8 @@ function useGithubRepos() {
             desc: repo.description || "",
             techStack: repo.language || "",
             link: repo.html_url,
-            open: repo.homepage || "",
+            // The repository behind this site would only link back here.
+            open: repo.name === "personalwebsite" ? "" : repo.homepage || "",
           }));
         setRepos(next);
         sessionStorage.setItem(CACHE_KEY, JSON.stringify(next));
@@ -76,7 +77,7 @@ const Projects = () => {
   return (
     <div id="projects">
       <div className="section-header ">
-        <span className="section-title">/ software</span>
+        <h2 className="section-title">/ software</h2>
         <a
           href={links.github}
           className="explore-link"
@@ -134,6 +135,7 @@ const Projects = () => {
                   <ExternalLinks
                     githubLink={project.link}
                     openLink={project.open}
+                    name={project.title}
                   />
                 </Carousel.Caption>
               </Carousel.Item>
@@ -153,6 +155,7 @@ const Projects = () => {
                 <ExternalLinks
                   githubLink={project.link}
                   openLink={project.open}
+                    name={project.title}
                 />
               </div>
 
@@ -199,6 +202,7 @@ const Projects = () => {
                     <ExternalLinks
                       githubLink={repo.link}
                       openLink={repo.open}
+                      name={repo.name}
                     />
                   </div>
 

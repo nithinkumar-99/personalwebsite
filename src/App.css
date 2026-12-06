@@ -95,6 +95,8 @@ a:hover {
 }
 
 .section-title {
+  margin: 0;
+  line-height: inherit;
   font-family: "NTR", sans-serif;
   color: var(--lightest-slate);
   font-size: 46px;
