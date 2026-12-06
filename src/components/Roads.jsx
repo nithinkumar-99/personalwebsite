@@ -202,7 +202,7 @@ const Roads = () => {
         <Link to="/" className="back-button" aria-label="Back to the home page">
           <ArrowBackRoundedIcon />
         </Link>
-        <span className="section-title">/ all roads lead to a hospital</span>
+        <h1 className="section-title">/ all roads lead to a hospital</h1>
       </div>
 
       <p className="voices-lede">

@@ -325,7 +325,7 @@ const Voices = () => {
         <Link to="/" className="back-button" aria-label="Back to the home page">
           <ArrowBackRoundedIcon />
         </Link>
-        <span className="section-title">/ who can talk to AI?</span>
+        <h1 className="section-title">/ who can talk to AI?</h1>
       </div>
 
       <p className="voices-lede">

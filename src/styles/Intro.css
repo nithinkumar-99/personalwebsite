@@ -31,6 +31,9 @@
 }
 
 .intro-title {
+  margin: 0;
+  font-weight: inherit;
+  line-height: inherit;
   font-family: "NTR", sans-serif;
   font-size: 80px;
   color: var(--lightest-slate);

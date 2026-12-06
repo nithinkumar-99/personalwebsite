@@ -11,12 +11,14 @@ import SidebarNav from "./components/SidebarNav";
 import RobotGame from "./components/RobotGame";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { siteUrl as SITE_URL } from "./data/site";
 import "./App.css";
 import "./styles/Global.css";
 import "./styles/RobotGame.css";
 
 const Voices = lazy(() => import("./components/Voices"));
 const Roads = lazy(() => import("./components/Roads"));
+const NotFound = lazy(() => import("./components/NotFound"));
 
 function App() {
   const { pathname } = useLocation();
@@ -25,6 +27,13 @@ function App() {
 
   // A link such as /#about loads the page before the section exists, so the
   // browser cannot scroll to it. Do that here once the page is in place.
+  // index.html names the home page as canonical. Point it at the page
+  // actually shown, so /voices and the rest are not read as copies of it.
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = SITE_URL + pathname.replace(/^\//, "");
+  }, [pathname]);
+
   useEffect(() => {
     const id = window.location.hash.slice(1);
     const section = id && document.getElementById(id);
@@ -109,6 +118,14 @@ function App() {
             element={
               <Suspense fallback={null}>
                 <Roads />
+              </Suspense>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={null}>
+                <NotFound />
               </Suspense>
             }
           />

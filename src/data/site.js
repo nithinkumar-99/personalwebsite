@@ -1,5 +1,8 @@
 export const github = "nithinkumar-99";
 
+// The address the site is served from (nithinkumar.com redirects here).
+export const siteUrl = "https://www.nithinkumar.com/";
+
 export const links = {
   github: `https://github.com/${github}`,
   linkedin: "https://www.linkedin.com/in/nithin-kumar-ailineni",

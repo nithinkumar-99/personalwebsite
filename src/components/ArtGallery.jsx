@@ -12,10 +12,10 @@ const ArtGallery = () => {
   return (
     <div className="art-gallery-page">
       <div className="section-header">
-        <Link to="/#art" className="back-button">
+        <Link to="/#art" className="back-button" aria-label="Back to the art section">
           <ArrowBackRoundedIcon />
         </Link>
-        <span className="section-title">/ art gallery</span>
+        <h1 className="section-title">/ art gallery</h1>
       </div>
       {artIntro && (
         <FadeInSection delay="200ms">
