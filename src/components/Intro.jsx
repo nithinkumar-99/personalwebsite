@@ -29,9 +29,9 @@ const Intro = () => {
         </div>
         <FadeInSection>
           <div className="intro-desc">
-            MBA candidate at Columbia Business School in New York. I work on
-            partnerships and product for the Impact Program at ElevenLabs. Most
-            recently I mapped driving time to a hospital on every road in India.
+            MBA candidate at Columbia Business School in New York. I recently
+            worked at ElevenLabs. I mapped driving time to a hospital on every
+            road in India.
           </div>
           <div className="intro-ctas">
             <a
