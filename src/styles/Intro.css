@@ -75,6 +75,11 @@
   line-height: 1.5;
 }
 
+.intro-desc a {
+  font-weight: bold;
+  color: var(--green-bright);
+}
+
 .intro-ctas {
   display: flex;
   flex-wrap: wrap;

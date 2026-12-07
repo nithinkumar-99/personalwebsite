@@ -5,7 +5,10 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import FadeInSection from "./FadeInSection";
 import AsciiPortrait from "./AsciiPortrait";
-import { links } from "../data/site";
+import { links, spotlight } from "../data/site";
+
+const openFor = (title) =>
+  spotlight.find((project) => project.title === title)?.open || "#projects";
 
 const Intro = () => {
   return (
@@ -31,8 +34,23 @@ const Intro = () => {
           <div className="intro-desc">
             MBA candidate at Columbia Business School in New York. I recently
             worked at ElevenLabs. I am curious about AI and work on interesting
-            projects when I get the time, such as MVPs, data visualizations, and
-            generative art.
+            projects when I get the time, such as{" "}
+            <a
+              href={openFor("united trip planner")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MVPs
+            </a>
+            ,{" "}
+            <a
+              href={openFor("all roads lead to india")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              data visualizations
+            </a>
+            , and <a href="#art">generative art</a>.
           </div>
           <div className="intro-ctas">
             <a
