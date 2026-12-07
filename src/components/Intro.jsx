@@ -30,8 +30,9 @@ const Intro = () => {
         <FadeInSection>
           <div className="intro-desc">
             MBA candidate at Columbia Business School in New York. I recently
-            worked at ElevenLabs. I mapped driving time to a hospital on every
-            road in India.
+            worked at ElevenLabs. I am curious about AI and work on interesting
+            projects when I get the time, such as MVPs, data visualizations, and
+            generative art.
           </div>
           <div className="intro-ctas">
             <a
