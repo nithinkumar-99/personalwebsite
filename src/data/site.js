@@ -90,11 +90,10 @@ export const artIntro =
 
 export const experience = {
   ElevenLabs: {
-    jobTitle: "Partnerships and Product, Impact @",
+    jobTitle: "Deployments, Product and Partnerships @",
     duration: "2026 - PRESENT",
     desc: [
-      "Partnerships and product for the Impact Program, based in New York.",
-      "The program gives free and discounted voice AI to nonprofits, educators, and organizations in education, healthcare, and culture.",
+      "Deployments, product, and partnerships at ElevenLabs, based in New York.",
     ],
   },
   Sarvam: {

@@ -8,7 +8,7 @@ const About = () => {
     <p>
       I am an <b>MBA candidate</b> at
       <a href="https://business.columbia.edu/"> Columbia Business School</a>,
-      class of 2027, and I work on Impact at
+      class of 2027, and I recently worked at
       <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York I was
       at Sarvam, MSD, Stellaris Venture Partners, and Boston Consulting Group.
       I studied at IIT Bombay.
