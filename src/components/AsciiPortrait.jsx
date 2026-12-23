@@ -24,6 +24,22 @@ const FRAME = {
   bodyFade: 0.4,
 };
 
+// The mouth, as shares of the canvas. When the portrait talks, everything
+// from the lip line to the chin drops and springs back.
+//   lip    where the lips part
+//   reach  half the width that moves
+//   drop   how far the jaw falls at full volume
+const MOUTH = { x: 0.505, lip: 0.572, reach: 0.14, drop: 0.045 };
+
+// How much a character follows the jaw, from 0 (still) to 1.
+const jawWeight = (x, y, size) => {
+  const v = y / size;
+  const side = Math.abs(x / size - MOUTH.x) / MOUTH.reach;
+  if (v < MOUTH.lip || side >= 1) return 0;
+  const below = Math.max(0, 1 - Math.max(0, v - FRAME.chin) / 0.08);
+  return (1 - side * side) * below;
+};
+
 // Character size and spacing for a given canvas size.
 const gridFor = (size) => {
   const fontSize = size <= 280 ? 4.5 : 6;
@@ -59,6 +75,7 @@ const createParticlesFromRaw = (rawParticles, targetSize) => {
     currentAlpha: 0,
     delay: Math.random() * 0.4,
     shimmer: Math.random() * Math.PI * 2,
+    jaw: jawWeight(p.x, p.y, targetSize),
   }));
 };
 
@@ -202,13 +219,16 @@ const processImage = (img, targetSize) => {
   return rawParticles;
 };
 
-const AsciiPortrait = () => {
+// `fixedSize` keeps the portrait at one size instead of following the window.
+// `getLevel` returns how loud the voice is right now, from 0 to 1.
+const AsciiPortrait = ({ fixedSize, getLevel }) => {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000, active: false });
   const mouseTargetRef = useRef({ x: -1000, y: -1000 });
   const particlesRef = useRef([]);
   const startTimeRef = useRef(null);
-  const [size, setSize] = useState(() => calculateSize(window.innerWidth));
+  const [windowSize, setSize] = useState(() => calculateSize(window.innerWidth));
+  const size = fixedSize || windowSize;
   const [dataReady, setDataReady] = useState(false);
 
   useEffect(() => {
@@ -265,6 +285,7 @@ const AsciiPortrait = () => {
     ctx.scale(dpr, dpr);
 
     let animationId;
+    let level = 0;
 
     const draw = () => {
       animationId = requestAnimationFrame(draw);
@@ -280,6 +301,11 @@ const AsciiPortrait = () => {
 
       mouse.x += (mouseTarget.x - mouse.x) * 0.15;
       mouse.y += (mouseTarget.y - mouse.y) * 0.15;
+
+      // Open quickly, close a little slower, the way a mouth does.
+      const loudness = getLevel ? getLevel() : 0;
+      level += (loudness - level) * (loudness > level ? 0.45 : 0.25);
+      const drop = level * MOUTH.drop * size;
 
       const { fontSize } = gridFor(size);
       ctx.font = `500 ${fontSize}px "Geist Mono", ui-monospace, monospace`;
@@ -344,7 +370,7 @@ const AsciiPortrait = () => {
         // Brighter parts of the photo lean from the accent toward white.
         ctx.globalAlpha = Math.min(1, p.currentAlpha);
         ctx.fillStyle = p.color;
-        ctx.fillText(p.char, p.x, p.y);
+        ctx.fillText(p.char, p.x, p.y + drop * p.jaw);
       });
       ctx.globalAlpha = 1;
     };
@@ -385,7 +411,7 @@ const AsciiPortrait = () => {
       canvas.removeEventListener("touchmove", handleTouchMove);
       canvas.removeEventListener("touchend", handleLeave);
     };
-  }, [size, dataReady]);
+  }, [size, dataReady, getLevel]);
 
   return (
     <canvas
