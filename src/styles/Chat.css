@@ -176,7 +176,7 @@
   color: var(--slate);
 }
 
-.chat .chat-composer button {
+.chat .chat-send {
   display: grid;
   place-items: center;
   width: 40px;
@@ -188,9 +188,31 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
-.chat .chat-composer button:disabled {
+.chat .chat-send:disabled {
   background: var(--lightest-navy);
   color: var(--slate);
+}
+
+.chat .chat-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  flex: none;
+  padding: 0 14px;
+  border: 1px solid rgba(100, 255, 218, 0.45);
+  border-radius: 20px;
+  color: var(--green-bright);
+  font-size: 16px;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.chat .chat-talk:hover {
+  border-color: var(--green-bright);
+}
+
+.chat .chat-talk:disabled {
+  opacity: 0.5;
 }
 
 /* Conversation */
@@ -336,6 +358,13 @@
 
 .chat-card-image.is-loaded img {
   opacity: 1;
+}
+
+.chat-notice {
+  max-width: 620px;
+  color: var(--yellow);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .chat-more {

@@ -2,32 +2,42 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import CloseIcon from "@mui/icons-material/Close";
+import MicIcon from "@mui/icons-material/MicNone";
+import MicOffIcon from "@mui/icons-material/MicOff";
 import AsciiPortrait from "./AsciiPortrait";
-import { answerFor, questions } from "../data/chat";
+import useAgentChat, { isWriting, wordsIn } from "./useAgentChat";
+import { agentId, cards, questions } from "../data/chat";
 import "../styles/Chat.css";
 
-const THINKING_MS = 700;
-const WORD_MS = 65;
+const VOICE_STATUS = {
+  off: "An AI answers here, from my resume and projects.",
+  connecting: "Connecting",
+  listening: "Listening",
+  speaking: "Speaking",
+};
 
 // One surface with three shapes: "pill" (the button), "ask" (questions and
 // an input) and "full" (the conversation). CSS animates between them.
 const Chat = () => {
   const [shape, setShape] = useState("pill");
-  const [messages, setMessages] = useState([]);
+  const chat = useAgentChat();
+  const { messages, busy, voice, muted } = chat;
   const [draft, setDraft] = useState("");
   const [askHeight, setAskHeight] = useState(0);
 
   const inputRef = useRef(null);
   const pillRef = useRef(null);
   const logRef = useRef(null);
-  const timerRef = useRef(0);
-  const lastWordAt = useRef(-Infinity);
 
   const open = shape !== "pill";
+  const talking = voice !== "off";
   const last = messages[messages.length - 1];
-  const busy = Boolean(last && !last.done);
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  // Closing the chat also hangs up, so the microphone never stays on.
+  const close = () => {
+    chat.end();
+    setShape("pill");
+  };
 
   // The page behind can't be focused, clicked or scrolled while this is open.
   useEffect(() => {
@@ -60,47 +70,12 @@ const Chat = () => {
 
   const ask = (question) => {
     const text = question.trim();
-    if (!text || busy) return;
-    const answer = answerFor(text);
-    const words = answer.text.split(" ");
-    const replaceLast = (reply) =>
-      setMessages((all) => [...all.slice(0, -1), reply]);
-
-    const speak = (count) => {
-      const done = count >= words.length;
-      lastWordAt.current = performance.now();
-      replaceLast({
-        role: "agent",
-        words: words.slice(0, count),
-        cards: answer.cards,
-        done,
-      });
-      if (!done) {
-        // Rest at the end of a sentence, as a speaker would.
-        const pause = /[.:?]$/.test(words[count - 1]) ? 4 : 1;
-        timerRef.current = setTimeout(speak, WORD_MS * pause, count + 1);
-      }
-    };
-
+    // A spoken reply can be interrupted; a written one is finished first.
+    if (!text || (busy && !talking)) return;
     setDraft("");
     setShape("full");
-    setMessages((all) => [
-      ...all,
-      { role: "visitor", text, done: true },
-      { role: "agent", words: [], cards: [], done: false },
-    ]);
-    timerRef.current = setTimeout(speak, THINKING_MS, 1);
+    chat.ask(text);
   };
-
-  // Two overlapping waves, so the mouth moves at an uneven, spoken pace while
-  // words arrive and shuts in the pauses. A live voice would return its
-  // output volume here instead.
-  const getLevel = useCallback(() => {
-    const now = performance.now();
-    if (now - lastWordAt.current > 130) return 0;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
-    return Math.abs(Math.sin(now / 95) * Math.cos(now / 210));
-  }, []);
 
   const asked = messages.filter((m) => m.role === "visitor").map((m) => m.text);
   const remaining = questions.filter((question) => !asked.includes(question));
@@ -109,7 +84,7 @@ const Chat = () => {
     <>
       <div
         className={`chat-backdrop${open ? " chat-backdrop--open" : ""}`}
-        onClick={() => setShape("pill")}
+        onClick={close}
       />
       <section
         className={`chat chat--${shape}`}
@@ -118,7 +93,7 @@ const Chat = () => {
         aria-modal={open || undefined}
         aria-label="Chat about Nithin's work"
         onKeyDown={(event) => {
-          if (open && event.key === "Escape") setShape("pill");
+          if (open && event.key === "Escape") close();
         }}
       >
         <button
@@ -141,8 +116,8 @@ const Chat = () => {
         {shape === "full" && (
           <>
             <aside className="chat-face">
-              <AsciiPortrait fixedSize={280} getLevel={getLevel} />
-              <p>An AI answers here, from my resume and projects.</p>
+              <AsciiPortrait fixedSize={280} getLevel={chat.getLevel} />
+              <p role="status">{muted ? "Muted" : VOICE_STATUS[voice]}</p>
             </aside>
             <div className="chat-log" ref={logRef} tabIndex={0} role="region" aria-label="Conversation">
               {messages.map((message, i) =>
@@ -154,7 +129,8 @@ const Chat = () => {
                   <Reply key={i} {...message} />
                 )
               )}
-              {!busy && remaining.length > 0 && (
+              {chat.notice && <p className="chat-notice">{chat.notice}</p>}
+              {!busy && !talking && remaining.length > 0 && (
                 <div className="chat-more">
                   {remaining.map((question) => (
                     <button key={question} onClick={() => ask(question)}>
@@ -167,7 +143,7 @@ const Chat = () => {
             <button
               className="chat-close"
               aria-label="Close chat"
-              onClick={() => setShape("pill")}
+              onClick={close}
             >
               <CloseIcon fontSize="small" />
             </button>
@@ -192,14 +168,49 @@ const Chat = () => {
             autoComplete="off"
             enterKeyHint="send"
           />
-          <button aria-label="Send" disabled={!draft.trim() || busy}>
+          {agentId && !talking && (
+            <button
+              type="button"
+              className="chat-talk"
+              onClick={() => {
+                setShape("full");
+                chat.talk();
+              }}
+            >
+              <MicIcon fontSize="small" />
+              Talk
+            </button>
+          )}
+          {talking && (
+            <>
+              <button
+                type="button"
+                className="chat-talk"
+                aria-pressed={muted}
+                disabled={voice === "connecting"}
+                onClick={chat.toggleMute}
+              >
+                {muted ? <MicOffIcon fontSize="small" /> : <MicIcon fontSize="small" />}
+                {muted ? "Unmute" : "Mute"}
+              </button>
+              <button type="button" className="chat-talk" onClick={chat.end}>
+                End
+              </button>
+            </>
+          )}
+          <button
+            className="chat-send"
+            aria-label="Send"
+            disabled={!draft.trim() || (busy && !talking)}
+          >
             <ArrowUpwardIcon fontSize="small" />
           </button>
         </form>
 
-        {/* Screen readers get each reply once, when it is complete. */}
+        {/* Screen readers get each written reply once, when it is complete.
+            A spoken one is already heard. */}
         <div className="visually-hidden" aria-live="polite">
-          {last?.role === "agent" && last.done ? last.words.join(" ") : ""}
+          {last?.role === "agent" && !busy && !talking ? last.text : ""}
         </div>
       </section>
     </>,
@@ -207,22 +218,23 @@ const Chat = () => {
   );
 };
 
-const Reply = ({ words, cards }) => {
-  if (!words.length) {
-    return (
+const Reply = (message) => {
+  const words = wordsIn(message.text).slice(0, message.shown);
+  if (!words.length && !message.cards.length) {
+    return isWriting(message) ? (
       <div className="chat-waiting" role="img" aria-label="Writing a reply">
         <i />
         <i />
         <i />
       </div>
-    );
+    ) : null;
   }
   return (
     <div className="chat-reply">
-      {cards.length > 0 && (
+      {message.cards.length > 0 && (
         <div className="chat-cards">
-          {cards.map((card, i) => (
-            <Card key={card.title} {...card} delay={i * 60} />
+          {message.cards.map((id, i) => (
+            <Card key={id} {...cards[id]} delay={i * 60} />
           ))}
         </div>
       )}
