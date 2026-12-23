@@ -91,7 +91,7 @@ export const artIntro =
 export const experience = {
   ElevenLabs: {
     jobTitle: "Deployments, Product and Partnerships @",
-    duration: "2026 - PRESENT",
+    duration: "2026",
     desc: [
       "Deployments, product, and partnerships at ElevenLabs, based in New York.",
     ],
@@ -103,7 +103,7 @@ export const experience = {
       "A summer in Bengaluru working on sovereign language technology for India.",
     ],
   },
-  MSD: {
+  "Merck (MSD)": {
     jobTitle: "New Products and Access @",
     duration: "2023 - 2025",
     desc: [
