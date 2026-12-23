@@ -91,7 +91,7 @@ export const artIntro =
 export const experience = {
   ElevenLabs: {
     jobTitle: "Deployments, Product and Partnerships @",
-    duration: "2026 - PRESENT",
+    duration: "2026",
     desc: [
       "Deployments, product, and partnerships at ElevenLabs, based in New York.",
     ],

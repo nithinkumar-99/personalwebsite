@@ -6,12 +6,12 @@ import { stack } from "../data/site";
 const About = () => {
   const one = (
     <p>
-      I am an <b>MBA candidate</b> at
+      I am currently an <b>MBA candidate</b> at
       <a href="https://business.columbia.edu/"> Columbia Business School</a>,
-      class of 2027, and I recently worked at
-      <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York I was
-      at Sarvam, MSD, Stellaris Venture Partners, and Boston Consulting Group.
-      I studied at IIT Bombay.
+      class of 2027. I recently worked at
+      <a href="https://elevenlabs.io/"> ElevenLabs</a>. Before New York,
+      I've led outcomes at Sarvam AI, Merck, Stellaris Venture Partners and
+      BCG. I received my technical foundation at IIT Bombay.
     </p>
   );
   const two = (
