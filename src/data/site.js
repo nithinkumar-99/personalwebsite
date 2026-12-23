@@ -103,7 +103,7 @@ export const experience = {
       "A summer in Bengaluru working on sovereign language technology for India.",
     ],
   },
-  MSD: {
+  "Merck (MSD)": {
     jobTitle: "New Products and Access @",
     duration: "2023 - 2025",
     desc: [
