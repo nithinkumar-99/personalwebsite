@@ -245,6 +245,10 @@
   text-align: center;
 }
 
+.chat-face p + p {
+  margin-top: 10px;
+}
+
 .orb {
   position: relative;
   flex: none;
@@ -264,7 +268,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: linear-gradient(160deg, #37cdb5, #12577a);
+  background: linear-gradient(160deg, #64ffda, #1f7f96);
 }
 
 .orb canvas {
@@ -494,8 +498,8 @@
     flex-direction: row;
     gap: 22px;
     width: auto;
-    height: 124px;
-    padding: 0 60px 0 24px;
+    height: 184px;
+    padding: 0 20px;
     border-right: 0;
     border-bottom: 1px solid var(--lightest-navy);
   }
@@ -516,12 +520,24 @@
 
   .chat-face p {
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.35;
     text-align: left;
   }
 
+  .chat-face p + p {
+    margin-top: 6px;
+  }
+
+  /* Keeps the first lines clear of the close button. */
+  .chat-face h2::before {
+    content: "";
+    float: right;
+    width: 34px;
+    height: 48px;
+  }
+
   .chat-log {
-    top: 124px;
+    top: 184px;
     padding: 20px;
   }
 

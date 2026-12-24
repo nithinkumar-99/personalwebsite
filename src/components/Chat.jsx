@@ -11,7 +11,6 @@ import { agentId, cardsFor, name, questions, tagline } from "../data/chat";
 import "../styles/Chat.css";
 
 const VOICE_STATUS = {
-  off: tagline,
   connecting: "Connecting",
   listening: "Listening",
   speaking: "Speaking",
@@ -120,7 +119,13 @@ const Chat = () => {
               <Orb getLevel={chat.getLevel} />
               <div>
                 <h2>{name}</h2>
-                <p role="status">{muted ? "Muted" : VOICE_STATUS[voice]}</p>
+                <div role="status">
+                  {voice === "off" ? (
+                    tagline.map((line) => <p key={line}>{line}</p>)
+                  ) : (
+                    <p>{muted ? "Muted" : VOICE_STATUS[voice]}</p>
+                  )}
+                </div>
               </div>
             </aside>
             <div className="chat-log" ref={logRef} tabIndex={0} role="region" aria-label="Conversation">

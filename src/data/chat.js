@@ -8,11 +8,13 @@ export const agentId =
   import.meta.env.VITE_ELEVENLABS_AGENT_ID ??
   "agent_3601majn52yve1w8qc2x83ad9939";
 
-// The AI's name and tagline, shown under the orb. The agent is told its name in
+// The AI's name and the lines about it, shown under the orb. The agent is told its name in
 // ElevenLabs too.
 export const name = "JARVIS";
-export const tagline =
-  "Did y'all know JARVIS is an acronym for Just A Rather Very Intelligent System?";
+export const tagline = [
+  "Preempting my version of Jarvis. Surreal to see sci-fi becoming real-time.",
+  "Did y'all know JARVIS is an acronym for Just A Rather Very Intelligent System?",
+];
 
 // Questions offered before a visitor types anything.
 export const questions = [
@@ -50,7 +52,7 @@ const samples = [
   },
   {
     match: /accomplish|achieve|proud/i,
-    text: "At ElevenLabs I owned more than ten voice agent deployments for nonprofits that serve over 30 million people. At Merck I led a team of fifteen that launched five products, and started a platform that helps patients pay for treatment, which won an innovation award. At Stellaris I led about 25 million dollars of investments. At Columbia I'm a Kravis Scholar and co-president of the student government.",
+    text: "At Merck I led a team of fifteen that launched five products, and started a platform that helps patients pay for treatment, which won an innovation award. At Stellaris I led about 25 million dollars of investments. At Columbia I'm a Kravis Scholar and co-president of the student government.",
   },
   {
     match: /resume|contact|email|hir(e|ing)|reach|linkedin/i,

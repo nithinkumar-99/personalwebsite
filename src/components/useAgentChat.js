@@ -220,11 +220,14 @@ export default function useAgentChat() {
   }, [muted]);
 
   // How lively the orb is, from 0 to 1. In a voice session it
-  // follows the sound. Otherwise it is lively while words arrive.
+  // follows both voices. Otherwise it is lively while words arrive.
   const getLevel = useCallback(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
     const { spoken, conversation } = session.current || {};
-    if (spoken) return Math.min(1, (conversation?.getOutputVolume() || 0) * 2.5);
+    if (spoken) {
+      const voices = [conversation?.getOutputVolume(), conversation?.getInputVolume()];
+      return Math.min(1, Math.max(...voices.map((volume) => volume || 0)) * 2.5);
+    }
     return performance.now() - lastWordAt.current < 250 ? 1 : 0;
   }, []);
 
