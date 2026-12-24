@@ -102,7 +102,7 @@ const Chat = () => {
           inert={open}
           onClick={() => setShape(messages.length ? "full" : "ask")}
         >
-          ask about my work
+          chat with Nithin&apos;s {name}
         </button>
 
         <div className="chat-ask" ref={measureAsk} inert={shape !== "ask"}>
