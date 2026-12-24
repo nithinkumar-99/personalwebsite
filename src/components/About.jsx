@@ -35,7 +35,10 @@ const About = () => {
             <ul className="tech-stack">
               {stack.map((techItem, i) => (
                 <FadeInSection key={i} delay={(i + 1) * 100 + "ms"}>
-                  <li>{techItem}</li>
+                  <li>
+                    <span className="tech-name">{techItem.name}</span>
+                    {techItem.use}
+                  </li>
                 </FadeInSection>
               ))}
             </ul>
