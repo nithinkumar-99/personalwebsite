@@ -219,16 +219,13 @@ export default function useAgentChat() {
     setMuted(!muted);
   }, [muted]);
 
-  // How far the portrait's mouth is open, from 0 to 1. In a voice session it
-  // follows the sound. Otherwise two overlapping waves move it at an uneven,
-  // spoken pace while words arrive, and it shuts in the pauses.
+  // How strongly the portrait lights up, from 0 to 1. In a voice session it
+  // follows the sound. Otherwise it is lit while words arrive.
   const getLevel = useCallback(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
     const { spoken, conversation } = session.current || {};
     if (spoken) return Math.min(1, (conversation?.getOutputVolume() || 0) * 2.5);
-    const now = performance.now();
-    if (now - lastWordAt.current > 130) return 0;
-    return Math.abs(Math.sin(now / 95) * Math.cos(now / 210));
+    return performance.now() - lastWordAt.current < 250 ? 1 : 0;
   }, []);
 
   return { messages, busy, voice, muted, notice, ask, talk, end, toggleMute, getLevel };

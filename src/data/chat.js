@@ -10,10 +10,9 @@ export const agentId =
 
 // Questions offered before a visitor types anything.
 export const questions = [
-  "What did you do at ElevenLabs?",
-  "Show me something you built",
-  "What did you do before the MBA?",
   "What movies do you love?",
+  "Top accomplishments?",
+  "Show me something you built",
 ];
 
 const project = (title) => {
@@ -42,6 +41,10 @@ const samples = [
   {
     match: /movie|film|cinema|watch|letterboxd/i,
     text: "I love world cinema, ranging from Into the Spider-Verse to Stalker to Memories of Murder. In the Mood for Love is up there too. My latest five stars went to The Prestige. The rest is on my Letterboxd.",
+  },
+  {
+    match: /accomplish|achieve|proud/i,
+    text: "At ElevenLabs I owned more than ten voice agent deployments for nonprofits that serve over 30 million people. At Merck I led a team of fifteen that launched five products, and started a platform that helps patients pay for treatment, which won an innovation award. At Stellaris I led about 25 million dollars of investments. At Columbia I'm a Kravis Scholar and co-president of the student government.",
   },
   {
     match: /resume|contact|email|hir(e|ing)|reach|linkedin/i,

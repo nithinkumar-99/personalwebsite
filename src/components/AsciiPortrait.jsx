@@ -24,21 +24,13 @@ const FRAME = {
   bodyFade: 0.4,
 };
 
-// The mouth, as shares of the canvas. When the portrait talks, everything
-// from the lip line to the chin drops and springs back.
-//   lip    where the lips part
-//   reach  half the width that moves
-//   drop   how far the jaw falls at full volume
-const MOUTH = { x: 0.505, lip: 0.572, reach: 0.14, drop: 0.045 };
-
-// How much a character follows the jaw, from 0 (still) to 1.
-const jawWeight = (x, y, size) => {
-  const v = y / size;
-  const side = Math.abs(x / size - MOUTH.x) / MOUTH.reach;
-  if (v < MOUTH.lip || side >= 1) return 0;
-  const below = Math.max(0, 1 - Math.max(0, v - FRAME.chin) / 0.08);
-  return (1 - side * side) * below;
-};
+// When the portrait talks, soft rings of light spread out from the mouth. The
+// characters stay where they are, so the face itself never moves.
+//   x, y   where the rings start, as shares of the canvas
+//   width  distance between two rings, as a share of the canvas
+//   speed  rings per second
+//   lift   how much a ring brightens or dims the characters it crosses
+const GLOW = { x: 0.505, y: 0.58, width: 0.42, speed: 0.55, lift: 0.32 };
 
 // Character size and spacing for a given canvas size.
 const gridFor = (size) => {
@@ -75,7 +67,7 @@ const createParticlesFromRaw = (rawParticles, targetSize) => {
     currentAlpha: 0,
     delay: Math.random() * 0.4,
     shimmer: Math.random() * Math.PI * 2,
-    jaw: jawWeight(p.x, p.y, targetSize),
+    reach: Math.hypot(p.x / targetSize - GLOW.x, p.y / targetSize - GLOW.y),
   }));
 };
 
@@ -302,10 +294,9 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
       mouse.x += (mouseTarget.x - mouse.x) * 0.15;
       mouse.y += (mouseTarget.y - mouse.y) * 0.15;
 
-      // Open quickly, close a little slower, the way a mouth does.
+      // Follow the voice slowly, so the light swells instead of flickering.
       const loudness = getLevel ? getLevel() : 0;
-      level += (loudness - level) * (loudness > level ? 0.45 : 0.25);
-      const drop = level * MOUTH.drop * size;
+      level += (loudness - level) * 0.06;
 
       const { fontSize } = gridFor(size);
       ctx.font = `500 ${fontSize}px "Geist Mono", ui-monospace, monospace`;
@@ -368,9 +359,13 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
         p.y += p.vy;
 
         // Brighter parts of the photo lean from the accent toward white.
-        ctx.globalAlpha = Math.min(1, p.currentAlpha);
+        const ring = Math.cos(
+          (p.reach / GLOW.width - elapsed * GLOW.speed) * Math.PI * 2
+        );
+        const light = 1 + level * GLOW.lift * ring;
+        ctx.globalAlpha = Math.min(1, p.currentAlpha * light);
         ctx.fillStyle = p.color;
-        ctx.fillText(p.char, p.x, p.y + drop * p.jaw);
+        ctx.fillText(p.char, p.x, p.y);
       });
       ctx.globalAlpha = 1;
     };
