@@ -13,8 +13,6 @@ export const stack = [
   { name: "ElevenAgents", use: "voice agents" },
   { name: "Claude Code + Cursor", use: "coding with agents" },
   { name: "React", use: "web apps" },
-  { name: "Supabase", use: "databases and backends" },
-  { name: "OpenStreetMap", use: "mapping every road in India" },
   { name: "p5.js", use: "generative art" },
 ];
 
