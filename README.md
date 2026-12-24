@@ -17,6 +17,12 @@ Live site: [nithinkumar.com](https://nithinkumar.com/)
 
 Content lives in `src/data/site.js`. The software section also pulls public GitHub repositories for [`nithinkumar-99`](https://github.com/nithinkumar-99) at runtime.
 
+## Chat
+
+The chat button opens a conversation with an [ElevenLabs](https://elevenlabs.io/) agent. Typing opens a text session, and Talk opens a voice one. The agent's prompt, voice, usage limits and list of allowed sites live in ElevenLabs. `src/data/chat.js` holds the agent id, the suggested questions and the links that appear when a reply names a project.
+
+To work on the interface without calling the agent, run `VITE_ELEVENLABS_AGENT_ID= npm run dev`. It then gives sample answers.
+
 ## Run locally
 
 ```sh
@@ -45,6 +51,7 @@ public/           static assets (portrait, project images, fonts, manifest)
 src/
   components/     page sections and UI
   data/site.js    links, experience, spotlight projects, art
+  data/chat.js    chat agent id, questions, links and sample answers
   sketches/       the p5.js art pieces
   styles/         section CSS
   App.jsx         routes and shell

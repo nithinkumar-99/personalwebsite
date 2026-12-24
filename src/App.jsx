@@ -9,6 +9,7 @@ import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
 import SidebarNav from "./components/SidebarNav";
 import RobotGame from "./components/RobotGame";
+import Chat from "./components/Chat";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import "./App.css";
@@ -80,6 +81,7 @@ function App() {
       </div>
       <SidebarNav />
       <RobotGame active={gameActive} />
+      {!gameActive && <Chat />}
       <div id="content">
         <Routes>
           <Route
