@@ -4,6 +4,7 @@ export const links = {
   github: `https://github.com/${github}`,
   linkedin: "https://www.linkedin.com/in/nithin-kumar-ailineni",
   medium: "https://medium.com/@nithin-kumar",
+  letterboxd: "https://letterboxd.com/nithinkumar/",
   email: "mailto:nithin951999@gmail.com",
   resume: "/Nithin_Kumar_Resume.pdf",
 };

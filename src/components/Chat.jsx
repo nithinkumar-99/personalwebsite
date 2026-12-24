@@ -6,11 +6,11 @@ import MicIcon from "@mui/icons-material/MicNone";
 import MicOffIcon from "@mui/icons-material/MicOff";
 import AsciiPortrait from "./AsciiPortrait";
 import useAgentChat, { isWriting, wordsIn } from "./useAgentChat";
-import { agentId, cards, questions } from "../data/chat";
+import { agentId, cardsFor, questions } from "../data/chat";
 import "../styles/Chat.css";
 
 const VOICE_STATUS = {
-  off: "An AI answers here, from my resume and projects.",
+  off: "An AI answers here, from my resume, projects and Letterboxd.",
   connecting: "Connecting",
   listening: "Listening",
   speaking: "Speaking",
@@ -220,7 +220,8 @@ const Chat = () => {
 
 const Reply = (message) => {
   const words = wordsIn(message.text).slice(0, message.shown);
-  if (!words.length && !message.cards.length) {
+  const cards = cardsFor(message.text);
+  if (!words.length) {
     return isWriting(message) ? (
       <div className="chat-waiting" role="img" aria-label="Writing a reply">
         <i />
@@ -231,10 +232,10 @@ const Reply = (message) => {
   }
   return (
     <div className="chat-reply">
-      {message.cards.length > 0 && (
+      {cards.length > 0 && (
         <div className="chat-cards">
-          {message.cards.map((id, i) => (
-            <Card key={id} {...cards[id]} delay={i * 60} />
+          {cards.map(({ title, image, href }, i) => (
+            <Card key={title} title={title} image={image} href={href} delay={i * 60} />
           ))}
         </div>
       )}

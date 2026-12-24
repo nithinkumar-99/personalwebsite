@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { agentId, cards, sampleFor } from "../data/chat";
+import { agentId, sampleFor } from "../data/chat";
 
 const WORD_MS = 65; // pace of a typed reply
 const SPOKEN_WORD_MS = 300; // roughly the pace of speech
@@ -12,10 +12,10 @@ const MIC_BLOCKED =
 
 export const wordsIn = (text) => text.split(/\s+/).filter(Boolean);
 
-// A reply is { text, shown, cards, ended }. `text` is what has arrived and
+// A reply is { text, shown, ended }. `text` is what has arrived and
 // `shown` is how many of its words are on screen, so every reply is revealed
 // at an even pace however it arrives.
-const newReply = { role: "agent", text: "", shown: 0, cards: [], ended: false };
+const newReply = { role: "agent", text: "", shown: 0, ended: false };
 
 export const isWriting = (message) =>
   message?.role === "agent" &&
@@ -32,7 +32,7 @@ const reducer = (messages, action) => {
   switch (action.type) {
     case "visitor": {
       // An answer that never came would otherwise wait above the new question.
-      const kept = open && !last.text && !last.cards.length
+      const kept = open && !last.text
         ? messages.slice(0, -1)
         : messages.map((m) => (m === last && open ? { ...m, ended: true } : m));
       return [...kept, { role: "visitor", text: action.text }, newReply];
@@ -51,15 +51,11 @@ const reducer = (messages, action) => {
             ended: true,
           })
         : messages;
-    case "cards":
-      return last?.role === "agent"
-        ? change({ cards: [...new Set([...last.cards, ...action.ids])] })
-        : put({ cards: action.ids });
     case "word":
       return change({ shown: last.shown + 1 });
     case "failed":
       return open && !last.text
-        ? change({ text: OFFLINE, cards: ["resume", "linkedin"], ended: true })
+        ? change({ text: OFFLINE, ended: true })
         : open
           ? change({ ended: true })
           : messages;
@@ -127,7 +123,7 @@ export default function useAgentChat() {
       const current = () => session.current === mine;
       const when = (handler) => (...args) => current() && handler(...args);
       const earlier = history.current
-        .filter((message) => message.text)
+        .filter(({ text }) => text && text !== OFFLINE)
         .map(({ role, text }) => `${role === "agent" ? "You" : "Visitor"}: ${text}`)
         .join("\n");
 
@@ -144,14 +140,6 @@ export default function useAgentChat() {
             },
           }),
           stripAudioTags: true,
-          clientTools: {
-            show_work: ({ ids }) => {
-              const known = String(ids).split(/[\s,]+/).filter((id) => cards[id]);
-              if (!known.length) return "None of those ids exist.";
-              if (current()) dispatch({ type: "cards", ids: known });
-              return "The cards are on screen.";
-            },
-          },
           onMessage: when(({ role, message }) => {
             if (role === "agent") dispatch({ type: "reply", text: message });
             // Typed questions are already on screen.
@@ -192,11 +180,10 @@ export default function useAgentChat() {
       setNotice("");
       dispatch({ type: "visitor", text: question });
       if (!agentId) {
-        const sample = sampleFor(question);
-        setTimeout(() => {
-          dispatch({ type: "cards", ids: sample.cards });
-          dispatch({ type: "reply", text: sample.text });
-        }, 700);
+        setTimeout(
+          () => dispatch({ type: "reply", text: sampleFor(question) }),
+          700
+        );
         return;
       }
       const mine = session.current || connect(false);
