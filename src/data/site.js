@@ -8,7 +8,13 @@ export const links = {
   resume: "/Nithin_Kumar_Resume.pdf",
 };
 
-export const stack = ["TypeScript", "React", "Tailwind CSS", "Vite"];
+// Shown in the about section: a tool, and what it is for.
+export const stack = [
+  { name: "ElevenAgents", use: "voice agents" },
+  { name: "Claude Code + Cursor", use: "coding with agents" },
+  { name: "React", use: "web apps" },
+  { name: "p5.js", use: "generative art" },
+];
 
 // Projects with a screenshot. These fill the carousel.
 export const spotlight = [
