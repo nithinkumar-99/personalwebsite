@@ -24,14 +24,6 @@ const FRAME = {
   bodyFade: 0.4,
 };
 
-// When the portrait talks, soft rings of light spread out from the mouth. The
-// characters stay where they are, so the face itself never moves.
-//   x, y   where the rings start, as shares of the canvas
-//   width  distance between two rings, as a share of the canvas
-//   speed  rings per second
-//   lift   how much a ring brightens or dims the characters it crosses
-const GLOW = { x: 0.505, y: 0.58, width: 0.42, speed: 0.55, lift: 0.32 };
-
 // Character size and spacing for a given canvas size.
 const gridFor = (size) => {
   const fontSize = size <= 280 ? 4.5 : 6;
@@ -67,7 +59,6 @@ const createParticlesFromRaw = (rawParticles, targetSize) => {
     currentAlpha: 0,
     delay: Math.random() * 0.4,
     shimmer: Math.random() * Math.PI * 2,
-    reach: Math.hypot(p.x / targetSize - GLOW.x, p.y / targetSize - GLOW.y),
   }));
 };
 
@@ -211,16 +202,13 @@ const processImage = (img, targetSize) => {
   return rawParticles;
 };
 
-// `fixedSize` keeps the portrait at one size instead of following the window.
-// `getLevel` returns how loud the voice is right now, from 0 to 1.
-const AsciiPortrait = ({ fixedSize, getLevel }) => {
+const AsciiPortrait = () => {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000, active: false });
   const mouseTargetRef = useRef({ x: -1000, y: -1000 });
   const particlesRef = useRef([]);
   const startTimeRef = useRef(null);
-  const [windowSize, setSize] = useState(() => calculateSize(window.innerWidth));
-  const size = fixedSize || windowSize;
+  const [size, setSize] = useState(() => calculateSize(window.innerWidth));
   const [dataReady, setDataReady] = useState(false);
 
   useEffect(() => {
@@ -277,7 +265,6 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
     ctx.scale(dpr, dpr);
 
     let animationId;
-    let level = 0;
 
     const draw = () => {
       animationId = requestAnimationFrame(draw);
@@ -293,10 +280,6 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
 
       mouse.x += (mouseTarget.x - mouse.x) * 0.15;
       mouse.y += (mouseTarget.y - mouse.y) * 0.15;
-
-      // Follow the voice slowly, so the light swells instead of flickering.
-      const loudness = getLevel ? getLevel() : 0;
-      level += (loudness - level) * 0.06;
 
       const { fontSize } = gridFor(size);
       ctx.font = `500 ${fontSize}px "Geist Mono", ui-monospace, monospace`;
@@ -359,11 +342,7 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
         p.y += p.vy;
 
         // Brighter parts of the photo lean from the accent toward white.
-        const ring = Math.cos(
-          (p.reach / GLOW.width - elapsed * GLOW.speed) * Math.PI * 2
-        );
-        const light = 1 + level * GLOW.lift * ring;
-        ctx.globalAlpha = Math.min(1, p.currentAlpha * light);
+        ctx.globalAlpha = Math.min(1, p.currentAlpha);
         ctx.fillStyle = p.color;
         ctx.fillText(p.char, p.x, p.y);
       });
@@ -406,7 +385,7 @@ const AsciiPortrait = ({ fixedSize, getLevel }) => {
       canvas.removeEventListener("touchmove", handleTouchMove);
       canvas.removeEventListener("touchend", handleLeave);
     };
-  }, [size, dataReady, getLevel]);
+  }, [size, dataReady]);
 
   return (
     <canvas

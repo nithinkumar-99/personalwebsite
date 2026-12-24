@@ -2,15 +2,16 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import CloseIcon from "@mui/icons-material/Close";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MicIcon from "@mui/icons-material/MicNone";
 import MicOffIcon from "@mui/icons-material/MicOff";
-import AsciiPortrait from "./AsciiPortrait";
+import Orb from "./Orb";
 import useAgentChat, { isWriting, wordsIn } from "./useAgentChat";
-import { agentId, cardsFor, questions } from "../data/chat";
+import { agentId, cardsFor, name, questions, tagline } from "../data/chat";
 import "../styles/Chat.css";
 
 const VOICE_STATUS = {
-  off: "An AI answers here, from my resume, projects and Letterboxd.",
+  off: tagline,
   connecting: "Connecting",
   listening: "Listening",
   speaking: "Speaking",
@@ -91,7 +92,7 @@ const Chat = () => {
         style={{ "--ask-height": `${askHeight}px` }}
         role={open ? "dialog" : undefined}
         aria-modal={open || undefined}
-        aria-label="Chat about Nithin's work"
+        aria-label={`Chat with ${name}, Nithin's AI`}
         onKeyDown={(event) => {
           if (open && event.key === "Escape") close();
         }}
@@ -116,8 +117,11 @@ const Chat = () => {
         {shape === "full" && (
           <>
             <aside className="chat-face">
-              <AsciiPortrait fixedSize={280} getLevel={chat.getLevel} />
-              <p role="status">{muted ? "Muted" : VOICE_STATUS[voice]}</p>
+              <Orb getLevel={chat.getLevel} />
+              <div>
+                <h2>{name}</h2>
+                <p role="status">{muted ? "Muted" : VOICE_STATUS[voice]}</p>
+              </div>
             </aside>
             <div className="chat-log" ref={logRef} tabIndex={0} role="region" aria-label="Conversation">
               {messages.map((message, i) =>
@@ -221,6 +225,8 @@ const Chat = () => {
 const Reply = (message) => {
   const words = wordsIn(message.text).slice(0, message.shown);
   const cards = cardsFor(message.text);
+  const projects = cards.filter(({ image }) => image);
+  const pages = cards.filter(({ image }) => !image);
   if (!words.length) {
     return isWriting(message) ? (
       <div className="chat-waiting" role="img" aria-label="Writing a reply">
@@ -232,9 +238,9 @@ const Reply = (message) => {
   }
   return (
     <div className="chat-reply">
-      {cards.length > 0 && (
+      {projects.length > 0 && (
         <div className="chat-cards">
-          {cards.map(({ title, image, href }, i) => (
+          {projects.map(({ title, image, href }, i) => (
             <Card key={title} title={title} image={image} href={href} delay={i * 60} />
           ))}
         </div>
@@ -246,6 +252,22 @@ const Reply = (message) => {
           </React.Fragment>
         ))}
       </p>
+      {pages.length > 0 && !isWriting(message) && (
+        <div className="chat-links">
+          {pages.map(({ title, href }) => (
+            <a
+              key={title}
+              className="chat-link"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {title}
+              <OpenInNewIcon sx={{ fontSize: 16 }} />
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -254,17 +276,15 @@ const Card = ({ title, image, href, delay }) => {
   const [loaded, setLoaded] = useState(false);
   return (
     <a
-      className={`chat-card${image ? "" : " chat-card--plain"}`}
+      className="chat-card"
       style={{ animationDelay: `${delay}ms` }}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
     >
-      {image && (
-        <span className={`chat-card-image${loaded ? " is-loaded" : ""}`}>
-          <img src={image} alt="" onLoad={() => setLoaded(true)} />
-        </span>
-      )}
+      <span className={`chat-card-image${loaded ? " is-loaded" : ""}`}>
+        <img src={image} alt="" onLoad={() => setLoaded(true)} />
+      </span>
       <span className="chat-card-title">{title}</span>
     </a>
   );

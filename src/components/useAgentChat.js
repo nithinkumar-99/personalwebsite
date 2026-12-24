@@ -219,8 +219,8 @@ export default function useAgentChat() {
     setMuted(!muted);
   }, [muted]);
 
-  // How strongly the portrait lights up, from 0 to 1. In a voice session it
-  // follows the sound. Otherwise it is lit while words arrive.
+  // How lively the orb is, from 0 to 1. In a voice session it
+  // follows the sound. Otherwise it is lively while words arrive.
   const getLevel = useCallback(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
     const { spoken, conversation } = session.current || {};

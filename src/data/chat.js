@@ -8,6 +8,12 @@ export const agentId =
   import.meta.env.VITE_ELEVENLABS_AGENT_ID ??
   "agent_3601majn52yve1w8qc2x83ad9939";
 
+// The AI's name and tagline, shown under the orb. The agent is told its name in
+// ElevenLabs too.
+export const name = "NK-2049";
+export const tagline =
+  "Preempting my version of Jarvis. Surreal to see sci-fi becoming real-time.";
+
 // Questions offered before a visitor types anything.
 export const questions = [
   "What movies do you love?",
@@ -27,10 +33,10 @@ const cards = [
   { match: /lead to a hospital/i, ...project("all roads lead to a hospital") },
   { match: /talk to ai\b/i, ...project("who can talk to AI?") },
   { match: /trip planner/i, ...project("united trip planner") },
-  { match: /sketch|snowflake|mandelbrot/i, title: "art", href: "/art" },
-  { match: /letterboxd/i, title: "letterboxd", href: links.letterboxd },
-  { match: /r[eé]sum[eé]/i, title: "resume", href: links.resume },
-  { match: /linkedin/i, title: "linkedin", href: links.linkedin },
+  { match: /sketch|snowflake|mandelbrot/i, title: "My sketches", href: "/art" },
+  { match: /letterboxd/i, title: "My Letterboxd", href: links.letterboxd },
+  { match: /r[eé]sum[eé]/i, title: "My resume", href: links.resume },
+  { match: /linkedin/i, title: "My LinkedIn", href: links.linkedin },
 ];
 
 export const cardsFor = (text) =>
