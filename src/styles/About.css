@@ -24,6 +24,22 @@
   color: var(--slate);
 }
 
+.about-description .tech-stack {
+  row-gap: 14px;
+}
+
+.about-description .tech-stack li {
+  line-height: 1.4;
+  text-align: left;
+}
+
+.tech-name {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--lightest-slate);
+}
+
 .about-description li::before {
   content: "▹    ";
   color: var(--green-bright);
