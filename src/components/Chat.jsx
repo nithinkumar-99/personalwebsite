@@ -35,7 +35,7 @@ const Chat = () => {
 
   // Closing the chat also hangs up, so the microphone never stays on.
   const close = () => {
-    chat.end();
+    chat.stop();
     setShape("pill");
   };
 
@@ -190,19 +190,25 @@ const Chat = () => {
               Talk
             </button>
           )}
-          {talking && (
+          {/* Takes the place of Talk, so a second click can't hang up. */}
+          {voice === "connecting" && (
+            <button type="button" className="chat-talk" disabled>
+              <MicIcon fontSize="small" />
+              Connecting
+            </button>
+          )}
+          {talking && voice !== "connecting" && (
             <>
               <button
                 type="button"
                 className="chat-talk"
                 aria-pressed={muted}
-                disabled={voice === "connecting"}
                 onClick={chat.toggleMute}
               >
                 {muted ? <MicOffIcon fontSize="small" /> : <MicIcon fontSize="small" />}
                 {muted ? "Unmute" : "Mute"}
               </button>
-              <button type="button" className="chat-talk" onClick={chat.end}>
+              <button type="button" className="chat-talk" onClick={chat.stop}>
                 End
               </button>
             </>
