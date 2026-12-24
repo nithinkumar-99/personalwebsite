@@ -10,9 +10,9 @@ export const agentId =
 
 // The AI's name and tagline, shown under the orb. The agent is told its name in
 // ElevenLabs too.
-export const name = "NK-2049";
+export const name = "JARVIS";
 export const tagline =
-  "Preempting my version of Jarvis. Surreal to see sci-fi becoming real-time.";
+  "Did y'all know JARVIS is an acronym for Just A Rather Very Intelligent System?";
 
 // Questions offered before a visitor types anything.
 export const questions = [

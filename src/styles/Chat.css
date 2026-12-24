@@ -264,17 +264,13 @@
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: linear-gradient(160deg, var(--green-bright), #1c6b80);
+  background: linear-gradient(160deg, #37cdb5, #12577a);
 }
 
-/* The blur melts the points where the orb's bands meet. The canvas is drawn a
-   little larger so that its blurred edge stays outside the circle. */
 .orb canvas {
-  position: absolute;
-  inset: -8%;
-  width: 116%;
-  height: 116%;
-  filter: blur(6px);
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .chat-log {
@@ -510,10 +506,6 @@
 
   .orb-ring {
     inset: -4px;
-  }
-
-  .orb canvas {
-    filter: blur(3px);
   }
 
   .chat-face h2 {

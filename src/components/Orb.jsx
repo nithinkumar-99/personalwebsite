@@ -10,7 +10,7 @@ void main() {
 }`;
 
 // The orb's tones from dark to light, from the site's navy to its mint.
-const COLORS = ["#0a192f", "#1b4965", "#2ec4b6", "#8dffe5"];
+const COLORS = ["#020c1b", "#12577a", "#37cdb5", "#b8ffee"];
 
 // How fast the orb's pattern drifts when quiet, and how much faster at full
 // volume.
@@ -20,18 +20,27 @@ const RUSH = 3;
 const toRgb = (hex) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
-// One row of smooth noise that repeats. The shader reads the widths of its
-// color bands from it.
-const createNoise = (width = 256, cells = 32) => {
-  const slopes = Array.from({ length: cells }, () => Math.random() * 2 - 1);
-  const pixels = new Uint8Array(width * 4);
-  for (let x = 0; x < width; x++) {
-    const cell = Math.floor((x / width) * cells);
-    const t = (x / width) * cells - cell;
-    const ease = t * t * (3 - 2 * t);
-    const from = slopes[cell] * t;
-    const to = slopes[(cell + 1) % cells] * (t - 1);
-    pixels.fill(128 + 130 * (from + (to - from) * ease), x * 4, x * 4 + 4);
+// Smooth noise that repeats in both directions, for the shader's texture.
+const createNoise = (size = 256, cells = 32) => {
+  const slopes = Array.from({ length: cells * cells }, () => {
+    const angle = Math.random() * Math.PI * 2;
+    return [Math.cos(angle), Math.sin(angle)];
+  });
+  const ease = (t) => t * t * (3 - 2 * t);
+  const pixels = new Uint8Array(size * size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const [u, v] = [(x / size) * cells, (y / size) * cells];
+      const [col, row] = [Math.floor(u), Math.floor(v)];
+      const corner = (dx, dy) => {
+        const [sx, sy] =
+          slopes[((row + dy) % cells) * cells + ((col + dx) % cells)];
+        return sx * (u - col - dx) + sy * (v - row - dy);
+      };
+      const top = corner(0, 0) + (corner(1, 0) - corner(0, 0)) * ease(u - col);
+      const low = corner(0, 1) + (corner(1, 1) - corner(0, 1)) * ease(u - col);
+      pixels[y * size + x] = 128 + 95 * (top + (low - top) * ease(v - row));
+    }
   }
   return pixels;
 };
@@ -68,7 +77,7 @@ const createPainter = (canvas) => {
 
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texImage2D(
-    gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, createNoise()
+    gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, createNoise()
   );
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
@@ -81,9 +90,11 @@ const createPainter = (canvas) => {
   gl.uniform3fv(uniform("uColors"), COLORS.flatMap(toRgb));
 
   const time = uniform("uTime");
-  return (seconds) => {
+  const loudness = uniform("uLevel");
+  return (seconds, level) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1f(time, seconds);
+    gl.uniform1f(loudness, level);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 };
@@ -117,7 +128,7 @@ export default function Orb({ getLevel }) {
       before = now;
       level += (getLevel() - level) * (1 - Math.exp(-passed * 6));
       seconds += passed * (DRIFT + RUSH * level);
-      paint(seconds);
+      paint(seconds, level);
       ringRef.current.style.transform = `scale(${1 + 0.16 * level})`;
       if (!still) frame = requestAnimationFrame(draw);
     };

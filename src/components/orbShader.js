@@ -1,7 +1,8 @@
 /*
 The orb from ElevenLabs' own chat widget (@elevenlabs/convai-widget-core
-0.35.0, src/orb/OrbShader.frag). One change: the ends of the color ramp are
-uniforms too, where the original uses black and white.
+0.35.0, src/orb/OrbShader.frag), changed for this site: the bands are wider and
+softer, noise bends them into folds, the voice moves them, and all four tones
+of the color ramp can be set. The angle also wraps without a visible seam.
 
 MIT License
 
@@ -29,6 +30,7 @@ export default `#version 300 es
 precision highp float;
 
 uniform float uTime;
+uniform float uLevel;
 uniform float uOffsets[7];
 uniform vec3 uColors[4];
 uniform sampler2D uPerlinTexture;
@@ -69,21 +71,32 @@ vec2 hash2(vec2 p) {
     return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
 }
 
-// 2D noise for the ring
-float noise2D(vec2 p) {
+// 2D noise for the ring, repeating along x so that the circle closes
+float noise2D(vec2 p, float period) {
     vec2 i = floor(p);
     vec2 f = fract(p);
+    float x0 = mod(i.x, period);
+    float x1 = mod(i.x + 1.0, period);
     
     vec2 u = f * f * (3.0 - 2.0 * f);
     float n = mix(
-        mix(dot(hash2(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
-            dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
-        mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
-            dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x),
+        mix(dot(hash2(vec2(x0, i.y + 0.0)), f - vec2(0.0, 0.0)),
+            dot(hash2(vec2(x1, i.y + 0.0)), f - vec2(1.0, 0.0)), u.x),
+        mix(dot(hash2(vec2(x0, i.y + 1.0)), f - vec2(0.0, 1.0)),
+            dot(hash2(vec2(x1, i.y + 1.0)), f - vec2(1.0, 1.0)), u.x),
         u.y
     );
 
     return 0.5 + 0.5 * n;
+}
+
+// Noise around the circle that shifts with t. Two samples are crossfaded so
+// that it has no seam where the angle wraps.
+float flow(float theta, float t) {
+    float turn = theta / (2.0 * PI);
+    float a = texture(uPerlinTexture, vec2(t, turn / 2.0)).r;
+    float b = texture(uPerlinTexture, vec2(t, (mod(turn + 0.5, 1.0) + 1.0) / 2.0)).r;
+    return mix(a, b, abs(theta / PI - 1.0));
 }
 
 float sharpRing(vec2 uv, float theta, float time) {
@@ -94,7 +107,7 @@ float sharpRing(vec2 uv, float theta, float time) {
     vec2 noiseCoord = vec2(theta / (2.0 * PI), time * 0.1);
     noiseCoord *= noiseScale;
     
-    float noise = noise2D(noiseCoord);
+    float noise = noise2D(noiseCoord, noiseScale);
     noise = (noise - 0.5) * 4.0;
     
     return ringStart + noise * ringWidth * 1.5;
@@ -107,7 +120,7 @@ float smoothRing(vec2 uv, float time) {
     vec2 noiseCoord = vec2(angle / (2.0 * PI), time * 0.1);
     noiseCoord *= 6.0;
     
-    float noise = noise2D(noiseCoord);
+    float noise = noise2D(noiseCoord, 6.0);
     noise = (noise - 0.5) * 8.0;
     
     float ringStart = 0.9;
@@ -125,6 +138,10 @@ void main() {
     float theta = atan(uv.y, uv.x);
     if (theta < 0.0) theta += 2.0 * PI; // Normalize theta to [0, 2*PI]
 
+    // Bend the bands, more so near the rim and when the voice is loud
+    theta += (flow(theta, radius * 0.045 - uTime * 0.012) - 0.5) * mix(2.2, 3.4, uLevel) * radius;
+    theta = mod(theta, 2.0 * PI);
+
     // Initialize the base color to white
     vec4 color = vec4(1.0, 1.0, 1.0, 1.0);
 
@@ -134,7 +151,7 @@ void main() {
     // Parameters for the animated centers in polar coordinates
     float centers[7];
     for (int i = 0; i < 7; i++) {
-        centers[i] = originalCenters[i] + 0.5 * sin(uTime / 20.0 + uOffsets[i]);
+        centers[i] = originalCenters[i] + 0.3 * sin(uTime / 20.0 + uOffsets[i]);
     }
 
     float a, b;
@@ -143,16 +160,15 @@ void main() {
     // Check if the pixel is inside any of the ovals
     for (int i = 0; i < 7; i++) {
         float noise = texture(uPerlinTexture, vec2(mod(centers[i] + uTime * 0.05, 1.0), 0.5)).r;
-        a = noise * 1.5; // Increased variance: goes from 0.0 to 1.0
-        b = noise * 4.5; // Tall semi-minor axis
+        a = 0.65 + noise * 0.6;
+        b = noise * mix(3.6, 2.8, uLevel); // Tall semi-minor axis
         bool reverseGradient = (i % 2 == 1); // Reverse gradient for every second oval
 
         // Calculate the distance in polar coordinates
-        float distTheta = abs(theta - centers[i]);
-        if (distTheta > PI) distTheta = 2.0 * PI - distTheta; // Shortest distance on circle
+        float distTheta = abs(mod(theta - centers[i] + PI, 2.0 * PI) - PI); // Shortest distance on circle
         float distRadius = radius;
 
-        float softness = 0.4; // Controls edge softness (e.g. how much blur is applied to the ovals)
+        float softness = 0.75; // Controls edge softness (e.g. how much blur is applied to the ovals)
 
         // Check if the pixel is inside the oval in polar coordinates
         if (drawOval(vec2(distTheta, distRadius), vec2(0.0, 0.0), a, b, reverseGradient, softness, ovalColor)) {
@@ -167,8 +183,8 @@ void main() {
     float ringRadius2 = smoothRing(uv, uTime);
     
     // Blend both rings
-    float ringAlpha1 = (radius >= ringRadius1) ? 0.3 : 0.0;
-    float ringAlpha2 = smoothstep(ringRadius2 - 0.05, ringRadius2 + 0.05, radius) * 0.25;
+    float ringAlpha1 = smoothstep(ringRadius1 - 0.12, ringRadius1 + 0.12, radius) * 0.3;
+    float ringAlpha2 = smoothstep(ringRadius2 - 0.2, ringRadius2 + 0.2, radius) * 0.25;
     
     float totalRingAlpha = max(ringAlpha1, ringAlpha2);
     
