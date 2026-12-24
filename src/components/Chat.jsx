@@ -253,7 +253,7 @@ const Reply = (message) => {
       <p>
         {words.map((word, i) => (
           <React.Fragment key={i}>
-            <span className="chat-word">{word}</span>{" "}
+            <span className="chat-word">{word.replace(/jarvis/i, name)}</span>{" "}
           </React.Fragment>
         ))}
       </p>

@@ -8,11 +8,11 @@ export const agentId =
   import.meta.env.VITE_ELEVENLABS_AGENT_ID ??
   "agent_3601majn52yve1w8qc2x83ad9939";
 
-// The AI's name and the lines about it, shown under the orb. The agent is told its name in
-// ElevenLabs too.
+// The AI's name and the lines about it, shown under the orb. The agent is told
+// its name in ElevenLabs too, as "Jarvis" so that its voice says a word.
 export const name = "JARVIS";
 export const tagline = [
-  "Preempting my version of Jarvis. Surreal to see sci-fi becoming real-time.",
+  "Preempting my version of JARVIS. Surreal to see sci-fi becoming real-time.",
   "Did y'all know JARVIS is an acronym for Just A Rather Very Intelligent System?",
 ];
 

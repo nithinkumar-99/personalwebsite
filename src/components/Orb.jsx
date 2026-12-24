@@ -9,8 +9,13 @@ void main() {
   gl_Position = vec4(position, 0, 1);
 }`;
 
-// The orb's tones from dark to light, from the site's navy to a pale mint.
-const COLORS = ["#0a192f", "#1b6f8a", "#64ffda", "#c9fff0"];
+// The orb's tones from dark to light, from the site's navy to its mint.
+const COLORS = ["#020c1b", "#12577a", "#37cdb5", "#b8ffee"];
+
+// How fast the orb's pattern drifts when quiet, and how much faster at full
+// volume.
+const DRIFT = 0.6;
+const RUSH = 3;
 
 const toRgb = (hex) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -85,22 +90,17 @@ const createPainter = (canvas) => {
   gl.uniform3fv(uniform("uColors"), COLORS.flatMap(toRgb));
 
   const time = uniform("uTime");
-  const animation = uniform("uAnimation");
-  const input = uniform("uInputVolume");
-  const output = uniform("uOutputVolume");
-  return (seconds, flow, inner, outer) => {
+  const loudness = uniform("uLevel");
+  return (seconds, level) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1f(time, seconds);
-    gl.uniform1f(animation, flow);
-    gl.uniform1f(input, inner);
-    gl.uniform1f(output, outer);
+    gl.uniform1f(loudness, level);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 };
 
-// The ElevenLabs orb. `getLevel` returns how loud the voices are right now, from
-// 0 to 1. The petals pull in and flow faster with it, and the ring behind the
-// orb widens. The numbers follow the original's quiet and talking states.
+// The ElevenLabs orb. `getLevel` returns how loud the voice is right now, from
+// 0 to 1. The pattern speeds up with it, and the ring behind the orb widens.
 export default function Orb({ getLevel }) {
   const canvasRef = useRef(null);
   const ringRef = useRef(null);
@@ -121,17 +121,14 @@ export default function Orb({ getLevel }) {
     let frame;
     let level = 0;
     let seconds = Math.random() * 100;
-    let flow = 0;
     let before = performance.now();
 
     const draw = (now) => {
       const passed = Math.min(0.1, Math.max(0, now - before) / 1000);
       before = now;
       level += (getLevel() - level) * (1 - Math.exp(-passed * 6));
-      const outer = 0.3 + 0.6 * level;
-      seconds += passed * 0.5;
-      flow += passed * (0.1 + (1 - (outer - 1) ** 2) * 0.9);
-      paint(seconds, flow, 0.7 * level, outer);
+      seconds += passed * (DRIFT + RUSH * level);
+      paint(seconds, level);
       ringRef.current.style.transform = `scale(${1 + 0.16 * level})`;
       if (!still) frame = requestAnimationFrame(draw);
     };

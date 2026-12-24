@@ -268,7 +268,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: linear-gradient(160deg, #64ffda, #1f7f96);
+  background: linear-gradient(160deg, #37cdb5, #12577a);
 }
 
 .orb canvas {
