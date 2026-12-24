@@ -8,11 +8,13 @@ export const links = {
   resume: "/Nithin_Kumar_Resume.pdf",
 };
 
-// Shown in the about section: a tool or method, and what it is for.
+// Shown in the about section: a tool, and what it is for.
 export const stack = [
-  { name: "GEPA", use: "evolving better prompts" },
-  { name: "MCP", use: "giving agents tools" },
-  { name: "Agentic evals", use: "finding where agents break" },
+  { name: "ElevenAgents", use: "voice agents" },
+  { name: "Claude Code + Cursor", use: "coding with agents" },
+  { name: "React", use: "web apps" },
+  { name: "Supabase", use: "databases and backends" },
+  { name: "OpenStreetMap", use: "mapping every road in India" },
   { name: "p5.js", use: "generative art" },
 ];
 
