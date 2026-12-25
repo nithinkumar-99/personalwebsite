@@ -528,6 +528,11 @@
     margin-top: 6px;
   }
 
+  /* The orb stays put when the lines give way to a short status. */
+  .orb + div {
+    flex: 1;
+  }
+
   /* Keeps the first lines clear of the close button. */
   .chat-face h2::before {
     content: "";

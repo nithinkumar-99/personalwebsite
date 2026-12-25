@@ -5,6 +5,9 @@ const WORD_MS = 65; // pace of a typed reply
 const SPOKEN_WORD_MS = 300; // roughly the pace of speech
 const PATIENCE_MS = 20000;
 
+// What the AI says when a visitor starts talking partway through a chat.
+const RESUME = "Go ahead, I'm listening.";
+
 const OFFLINE =
   "I can't connect right now. My resume and LinkedIn are at the top of the page.";
 const MIC_BLOCKED =
@@ -59,6 +62,13 @@ const reducer = (messages, action) => {
         : open
           ? change({ ended: true })
           : messages;
+    case "stopped":
+      // The visitor hung up or closed the chat before the reply was complete.
+      if (!open) return messages;
+      return last.text ? change({ ended: true }) : messages.slice(0, -1);
+    case "again":
+      // The open question will be answered from the start, by voice.
+      return open ? change({ text: "", shown: 0 }) : messages;
     default:
       return messages;
   }
@@ -73,7 +83,7 @@ export default function useAgentChat() {
   const [muted, setMuted] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const session = useRef(null); // { spoken, ready, conversation }
+  const session = useRef(null); // { spoken, pending, ready, conversation }
   const history = useRef(messages);
   const lastWordAt = useRef(-Infinity);
 
@@ -100,10 +110,11 @@ export default function useAgentChat() {
 
   const waiting = Boolean(last?.role === "agent" && !last.text && !last.ended);
   useEffect(() => {
-    if (!waiting) return;
+    // Allowing the microphone can take a visitor longer than this.
+    if (!waiting || voice === "connecting") return;
     const timer = setTimeout(() => dispatch({ type: "failed" }), PATIENCE_MS);
     return () => clearTimeout(timer);
-  }, [waiting]);
+  }, [waiting, voice]);
 
   const end = useCallback(() => {
     const ending = session.current;
@@ -116,13 +127,25 @@ export default function useAgentChat() {
 
   useEffect(() => end, [end]);
 
+  const stop = useCallback(() => {
+    end();
+    dispatch({ type: "stopped" });
+  }, [end]);
+
   const connect = useCallback(
     (spoken) => {
       end();
       const mine = { spoken, conversation: null };
       const current = () => session.current === mine;
       const when = (handler) => (...args) => current() && handler(...args);
-      const earlier = history.current
+
+      // A question still waiting for its answer moves to the voice session.
+      const past = history.current;
+      const open = past.at(-1)?.role === "agent" && !past.at(-1).ended;
+      const pending = spoken && open ? past.at(-2)?.text : undefined;
+      if (pending) dispatch({ type: "again" });
+      mine.pending = pending;
+      const earlier = (pending ? past.slice(0, -2) : past)
         .filter(({ text }) => text && text !== OFFLINE)
         .map(({ role, text }) => `${role === "agent" ? "You" : "Visitor"}: ${text}`)
         .join("\n");
@@ -139,6 +162,11 @@ export default function useAgentChat() {
               conversation: { textOnly: true },
             },
           }),
+          // Talking partway through a chat picks it up without a new greeting.
+          ...(spoken &&
+            past.length > 0 && {
+              overrides: { agent: { firstMessage: pending ? "" : RESUME } },
+            }),
           stripAudioTags: true,
           onMessage: when(({ role, message }) => {
             if (role === "agent") dispatch({ type: "reply", text: message });
@@ -165,8 +193,10 @@ export default function useAgentChat() {
       mine.ready.then(
         (conversation) => {
           mine.conversation = conversation;
-          if (earlier && current())
+          if (!current()) return;
+          if (earlier)
             conversation.sendContextualUpdate(`Earlier in this chat:\n${earlier}`);
+          if (pending) conversation.sendUserMessage(pending);
         },
         () => {}
       );
@@ -175,17 +205,8 @@ export default function useAgentChat() {
     [end]
   );
 
-  const ask = useCallback(
+  const send = useCallback(
     (question) => {
-      setNotice("");
-      dispatch({ type: "visitor", text: question });
-      if (!agentId) {
-        setTimeout(
-          () => dispatch({ type: "reply", text: sampleFor(question) }),
-          700
-        );
-        return;
-      }
       const mine = session.current || connect(false);
       mine.ready.then(
         (conversation) => conversation.sendUserMessage(question),
@@ -199,6 +220,22 @@ export default function useAgentChat() {
     [connect]
   );
 
+  const ask = useCallback(
+    (question) => {
+      setNotice("");
+      dispatch({ type: "visitor", text: question });
+      if (!agentId) {
+        setTimeout(
+          () => dispatch({ type: "reply", text: sampleFor(question) }),
+          700
+        );
+        return;
+      }
+      send(question);
+    },
+    [send]
+  );
+
   const talk = useCallback(() => {
     setNotice("");
     const mine = connect(true);
@@ -209,10 +246,14 @@ export default function useAgentChat() {
         if (session.current !== mine) return;
         session.current = null;
         setVoice("off");
-        setNotice(error?.name === "NotAllowedError" ? MIC_BLOCKED : OFFLINE);
+        const blocked = error?.name === "NotAllowedError";
+        setNotice(blocked ? MIC_BLOCKED : OFFLINE);
+        // The question that was waiting is answered in writing after all.
+        if (mine.pending && blocked) send(mine.pending);
+        else dispatch({ type: "stopped" });
       }
     );
-  }, [connect]);
+  }, [connect, send]);
 
   const toggleMute = useCallback(() => {
     session.current?.conversation?.setMicMuted(!muted);
@@ -231,5 +272,5 @@ export default function useAgentChat() {
     return performance.now() - lastWordAt.current < 250 ? 1 : 0;
   }, []);
 
-  return { messages, busy, voice, muted, notice, ask, talk, end, toggleMute, getLevel };
+  return { messages, busy, voice, muted, notice, ask, talk, stop, toggleMute, getLevel };
 }
