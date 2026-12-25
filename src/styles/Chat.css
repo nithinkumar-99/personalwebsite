@@ -11,7 +11,7 @@
   z-index: 1041;
   left: 50%;
   bottom: 28px;
-  width: 220px;
+  width: 206px;
   height: 48px;
   overflow: hidden;
   transform: translateX(-50%);
@@ -92,6 +92,7 @@
   position: absolute;
   inset: 0;
   border-radius: 24px;
+  padding-top: 5px; /* NTR sits high in its line */
   color: var(--green-bright);
   font-size: 17px;
   font-weight: bold;
@@ -229,7 +230,7 @@
 }
 
 .chat-face h2 {
-  margin: 34px 0 6px;
+  margin: 14px 0 6px;
   color: var(--lightest-slate);
   font-size: 26px;
   line-height: 1.2;
@@ -247,6 +248,63 @@
 
 .chat-face p + p {
   margin-top: 10px;
+}
+
+.chat-sound {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chat-orb {
+  position: relative;
+}
+
+.chat-orb--button {
+  cursor: pointer;
+}
+
+.chat-orb .orb {
+  transition: opacity 0.25s;
+}
+
+.chat-orb--muted .orb {
+  opacity: 0.7;
+}
+
+.chat-orb > svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--white);
+  font-size: 34px;
+  filter: drop-shadow(0 1px 6px var(--navy));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.chat-orb--muted > svg {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .chat-orb--button:hover .orb,
+  .chat-orb--button:hover > svg {
+    opacity: 1;
+  }
+}
+
+.chat .chat-sound button {
+  margin-top: 18px;
+  padding: 6px 14px;
+  color: var(--green-bright);
+  font-size: 16px;
+}
+
+.chat .chat-sound button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .orb {
@@ -528,8 +586,17 @@
     margin-top: 6px;
   }
 
+  .chat-orb > svg {
+    font-size: 26px;
+  }
+
+  .chat .chat-sound button {
+    margin: 4px 0 -10px;
+    padding: 9px 14px;
+  }
+
   /* The orb stays put when the lines give way to a short status. */
-  .orb + div {
+  .chat-sound + div {
     flex: 1;
   }
 
