@@ -5,6 +5,8 @@ import CloseIcon from "@mui/icons-material/Close";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MicIcon from "@mui/icons-material/MicNone";
 import MicOffIcon from "@mui/icons-material/MicOff";
+import VolumeOffIcon from "@mui/icons-material/VolumeOff";
+import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import Orb from "./Orb";
 import useAgentChat, { isWriting, wordsIn } from "./useAgentChat";
 import { agentId, cardsFor, name, questions, tagline } from "../data/chat";
@@ -21,7 +23,7 @@ const VOICE_STATUS = {
 const Chat = () => {
   const [shape, setShape] = useState("pill");
   const chat = useAgentChat();
-  const { messages, busy, voice, muted } = chat;
+  const { messages, busy, voice, muted, sound } = chat;
   const [draft, setDraft] = useState("");
   const [askHeight, setAskHeight] = useState(0);
 
@@ -32,6 +34,8 @@ const Chat = () => {
   const open = shape !== "pill";
   const talking = voice !== "off";
   const last = messages[messages.length - 1];
+  // Replies can be heard once there is an agent. A voice call always has sound.
+  const canHear = Boolean(agentId) && !talking;
 
   // Closing the chat also hangs up, so the microphone never stays on.
   const close = () => {
@@ -68,10 +72,12 @@ const Chat = () => {
     return () => observer.disconnect();
   }, []);
 
+  // A spoken reply can be interrupted; a written one is finished first.
+  const waits = busy && !talking && !(sound && last.text);
+
   const ask = (question) => {
     const text = question.trim();
-    // A spoken reply can be interrupted; a written one is finished first.
-    if (!text || (busy && !talking)) return;
+    if (!text || waits) return;
     setDraft("");
     setShape("full");
     chat.ask(text);
@@ -102,7 +108,7 @@ const Chat = () => {
           inert={open}
           onClick={() => setShape(messages.length ? "full" : "ask")}
         >
-          ask {name}
+          ask {name} about me
         </button>
 
         <div className="chat-ask" ref={measureAsk} inert={shape !== "ask"}>
@@ -116,14 +122,37 @@ const Chat = () => {
         {shape === "full" && (
           <>
             <aside className="chat-face">
-              <Orb getLevel={chat.getLevel} />
+              <div className="chat-sound">
+                {/* The whole orb is the easy target. The button under it does
+                    the same and is the one keyboards and screen readers use. */}
+                <div
+                  className={`chat-orb${canHear ? " chat-orb--button" : ""}${
+                    canHear && !sound ? " chat-orb--muted" : ""
+                  }`}
+                  onClick={canHear ? chat.toggleSound : undefined}
+                >
+                  <Orb getLevel={chat.getLevel} />
+                  {canHear && (sound ? <VolumeUpIcon /> : <VolumeOffIcon />)}
+                </div>
+                {/* Keeps its place during a call, so the orb doesn't move. */}
+                {agentId && (
+                  <button
+                    type="button"
+                    style={{ visibility: canHear ? undefined : "hidden" }}
+                    onClick={chat.toggleSound}
+                  >
+                    {sound ? "Mute" : "Unmute"}
+                    <span className="visually-hidden"> {name}</span>
+                  </button>
+                )}
+              </div>
               <div>
                 <h2>{name}</h2>
                 <div role="status">
                   {voice === "off" ? (
                     tagline.map((line) => <p key={line}>{line}</p>)
                   ) : (
-                    <p>{muted ? "Muted" : VOICE_STATUS[voice]}</p>
+                    <p>{muted ? "Your mic is off" : VOICE_STATUS[voice]}</p>
                   )}
                 </div>
               </div>
@@ -202,11 +231,12 @@ const Chat = () => {
               <button
                 type="button"
                 className="chat-talk"
-                aria-pressed={muted}
+                aria-label="Microphone"
+                aria-pressed={!muted}
                 onClick={chat.toggleMute}
               >
                 {muted ? <MicOffIcon fontSize="small" /> : <MicIcon fontSize="small" />}
-                {muted ? "Unmute" : "Mute"}
+                {muted ? "Mic off" : "Mic on"}
               </button>
               <button type="button" className="chat-talk" onClick={chat.stop}>
                 End
@@ -216,7 +246,7 @@ const Chat = () => {
           <button
             className="chat-send"
             aria-label="Send"
-            disabled={!draft.trim() || (busy && !talking)}
+            disabled={!draft.trim() || waits}
           >
             <ArrowUpwardIcon fontSize="small" />
           </button>
@@ -225,7 +255,7 @@ const Chat = () => {
         {/* Screen readers get each written reply once, when it is complete.
             A spoken one is already heard. */}
         <div className="visually-hidden" aria-live="polite">
-          {last?.role === "agent" && !busy && !talking ? last.text : ""}
+          {last?.role === "agent" && !busy && !talking && !sound ? last.text : ""}
         </div>
       </section>
     </>,
