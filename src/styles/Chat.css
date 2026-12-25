@@ -11,7 +11,7 @@
   z-index: 1041;
   left: 50%;
   bottom: 28px;
-  width: 220px;
+  width: 136px;
   height: 48px;
   overflow: hidden;
   transform: translateX(-50%);
@@ -92,6 +92,7 @@
   position: absolute;
   inset: 0;
   border-radius: 24px;
+  padding-top: 5px; /* NTR sits high in its line */
   color: var(--green-bright);
   font-size: 17px;
   font-weight: bold;
